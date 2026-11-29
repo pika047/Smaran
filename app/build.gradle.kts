@@ -33,6 +33,7 @@ dependencies {
     implementation(project(":core:reminders"))
     implementation(project(":feature:today"))
     implementation(project(":feature:notes"))
+    implementation(project(":feature:upcoming"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

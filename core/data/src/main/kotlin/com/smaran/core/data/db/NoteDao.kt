@@ -17,6 +17,14 @@ interface NoteDao {
     )
     fun observeByDate(date: LocalDate): Flow<List<NoteEntity>>
 
+    @Query(
+        """
+        SELECT * FROM notes WHERE date >= :from
+        ORDER BY date ASC, isDone ASC, remindAt IS NULL ASC, remindAt ASC, createdAt ASC
+        """,
+    )
+    fun observeFrom(from: LocalDate): Flow<List<NoteEntity>>
+
     @Query("SELECT * FROM notes WHERE id = :id")
     suspend fun getById(id: Long): NoteEntity?
 

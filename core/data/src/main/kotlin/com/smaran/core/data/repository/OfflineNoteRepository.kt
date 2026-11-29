@@ -22,6 +22,9 @@ internal class OfflineNoteRepository @Inject constructor(
     override fun observeNotesOn(date: LocalDate): Flow<List<Note>> =
         dao.observeByDate(date).map { list -> list.map { it.toModel() } }
 
+    override fun observeNotesFrom(from: LocalDate): Flow<List<Note>> =
+        dao.observeFrom(from).map { list -> list.map { it.toModel() } }
+
     override suspend fun getNote(id: Long): Note? = dao.getById(id)?.toModel()
 
     override suspend fun getOpenRemindersFrom(from: LocalDate): List<Note> =

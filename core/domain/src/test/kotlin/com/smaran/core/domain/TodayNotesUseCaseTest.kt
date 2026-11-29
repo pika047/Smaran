@@ -2,6 +2,7 @@ package com.smaran.core.domain
 
 import com.smaran.core.domain.usecase.AddNoteUseCase
 import com.smaran.core.domain.usecase.ObserveTodayNotesUseCase
+import com.smaran.core.domain.usecase.ObserveUpcomingNotesUseCase
 import com.smaran.core.domain.usecase.SetNoteDoneUseCase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -42,5 +43,18 @@ class TodayNotesUseCaseTest {
 
         setDone(id, false)
         assertEquals(false, observeToday().first().single().isDone)
+    }
+
+    @Test
+    fun `upcoming groups future notes by day and leaves out today`() = runTest {
+        addNote("Today's note")
+        addNote("Dentist", LocalDate.of(2026, 12, 3))
+        addNote("Pay bill", LocalDate.of(2026, 11, 28))
+        addNote("Pension", LocalDate.of(2026, 12, 3))
+
+        val upcoming = ObserveUpcomingNotesUseCase(repo, clock)().first()
+
+        assertEquals(listOf(LocalDate.of(2026, 11, 28), LocalDate.of(2026, 12, 3)), upcoming.keys.toList())
+        assertEquals(listOf("Dentist", "Pension"), upcoming.getValue(LocalDate.of(2026, 12, 3)).map { it.text })
     }
 }

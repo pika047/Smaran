@@ -19,6 +19,9 @@ class FakeNoteRepository : NoteReader, NoteWriter {
     override fun observeNotesOn(date: LocalDate): Flow<List<Note>> =
         notes.map { list -> list.filter { it.date == date } }
 
+    override fun observeNotesFrom(from: LocalDate): Flow<List<Note>> =
+        notes.map { list -> list.filter { !it.date.isBefore(from) }.sortedBy { it.date } }
+
     override suspend fun getNote(id: Long): Note? = notes.value.firstOrNull { it.id == id }
 
     override suspend fun getOpenRemindersFrom(from: LocalDate): List<Note> =

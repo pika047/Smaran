@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_menu">Menu</string>
+    <string name="ui_mark_done">Done</string>
+    <string name="ui_undo_done">Undo</string>
+    <string name="ui_remind_at">Reminder at %1$s</string>
+    <string name="ui_note_done_state">Finished</string>
+
+    <string name="ui_time_title">Choose a time</string>
+    <string name="ui_hour">Hour</string>
+    <string name="ui_minute">Minute</string>
+    <string name="ui_later_hour">One hour later</string>
+    <string name="ui_earlier_hour">One hour earlier</string>
+    <string name="ui_later_minute">Five minutes later</string>
+    <string name="ui_earlier_minute">Five minutes earlier</string>
+    <string name="ui_am">AM</string>
+    <string name="ui_pm">PM</string>
+    <string name="ui_ok">OK</string>
+    <string name="ui_cancel">Cancel</string>
+</resources>

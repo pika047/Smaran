@@ -9,6 +9,9 @@ import java.time.LocalDate
 interface NoteReader {
     fun observeNotesOn(date: LocalDate): Flow<List<Note>>
 
+    /** Notes dated [from] or later, earliest date first. */
+    fun observeNotesFrom(from: LocalDate): Flow<List<Note>>
+
     suspend fun getNote(id: Long): Note?
 
     /** Notes that are not done, have a reminder time, and are dated [from] or later. */

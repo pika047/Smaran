@@ -17,6 +17,7 @@ Status: early development. Android 8.0+ only, English first, built to add more l
 | `core:ui` | Large-text, high-contrast theme and shared components |
 | `feature:today` | Today's notes with a large Done button |
 | `feature:notes` | Adding a note and choosing when to be reminded |
+| `feature:upcoming` | Notes for tomorrow and later, grouped by day |
 
 Dependencies point inward: features depend on `core:domain` interfaces, and `core:data` implements them. Shared Gradle setup lives in `build-logic/` as convention plugins, so a new feature module needs only:
 
