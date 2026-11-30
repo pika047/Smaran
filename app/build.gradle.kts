@@ -35,7 +35,7 @@ dependencies {
     implementation(project(":feature:today"))
     implementation(project(":feature:notes"))
     implementation(project(":feature:upcoming"))
-    implementation(project(":feature:birthdays"))
+    implementation(project(":feature:occasions"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

@@ -3,13 +3,13 @@ package com.smaran.core.data.di
 import android.content.Context
 import androidx.room.Room
 import com.smaran.core.data.db.ALL_MIGRATIONS
-import com.smaran.core.data.db.BirthdayDao
+import com.smaran.core.data.db.OccasionDao
 import com.smaran.core.data.db.NoteDao
 import com.smaran.core.data.db.SmaranDatabase
-import com.smaran.core.data.repository.OfflineBirthdayRepository
+import com.smaran.core.data.repository.OfflineOccasionRepository
 import com.smaran.core.data.repository.OfflineNoteRepository
-import com.smaran.core.domain.birthday.BirthdayReader
-import com.smaran.core.domain.birthday.BirthdayWriter
+import com.smaran.core.domain.occasion.OccasionReader
+import com.smaran.core.domain.occasion.OccasionWriter
 import com.smaran.core.domain.repository.NoteReader
 import com.smaran.core.domain.repository.NoteWriter
 import com.smaran.core.security.DatabasePassphraseProvider
@@ -27,8 +27,8 @@ import javax.inject.Singleton
 internal abstract class DataModule {
     @Binds abstract fun bindNoteReader(impl: OfflineNoteRepository): NoteReader
     @Binds abstract fun bindNoteWriter(impl: OfflineNoteRepository): NoteWriter
-    @Binds abstract fun bindBirthdayReader(impl: OfflineBirthdayRepository): BirthdayReader
-    @Binds abstract fun bindBirthdayWriter(impl: OfflineBirthdayRepository): BirthdayWriter
+    @Binds abstract fun bindOccasionReader(impl: OfflineOccasionRepository): OccasionReader
+    @Binds abstract fun bindOccasionWriter(impl: OfflineOccasionRepository): OccasionWriter
 
     companion object {
         private const val DATABASE_NAME = "smaran.db"
@@ -51,6 +51,6 @@ internal abstract class DataModule {
         fun provideNoteDao(database: SmaranDatabase): NoteDao = database.noteDao()
 
         @Provides
-        fun provideBirthdayDao(database: SmaranDatabase): BirthdayDao = database.birthdayDao()
+        fun provideOccasionDao(database: SmaranDatabase): OccasionDao = database.occasionDao()
     }
 }

@@ -28,10 +28,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.smaran.app.R
 import com.smaran.core.ui.theme.Dimens
-import com.smaran.feature.birthdays.ADD_BIRTHDAY_ROUTE
-import com.smaran.feature.birthdays.BIRTHDAYS_ROUTE
-import com.smaran.feature.birthdays.addBirthdayScreen
-import com.smaran.feature.birthdays.birthdaysScreen
+import com.smaran.feature.occasions.ADD_OCCASION_ROUTE
+import com.smaran.feature.occasions.OCCASIONS_ROUTE
+import com.smaran.feature.occasions.addOccasionScreen
+import com.smaran.feature.occasions.occasionsScreen
 import com.smaran.feature.notes.ADD_NOTE_ROUTE
 import com.smaran.feature.notes.addNoteScreen
 import com.smaran.feature.today.TODAY_ROUTE
@@ -44,7 +44,7 @@ import kotlinx.coroutines.launch
 private enum class MenuDestination(val route: String, val label: Int, val icon: ImageVector) {
     Today(TODAY_ROUTE, R.string.menu_today, Icons.Filled.Home),
     Upcoming(UPCOMING_ROUTE, R.string.menu_upcoming, Icons.Filled.DateRange),
-    Birthdays(BIRTHDAYS_ROUTE, R.string.menu_birthdays, Icons.Filled.Star),
+    Occasions(OCCASIONS_ROUTE, R.string.menu_occasions, Icons.Filled.Star),
 }
 
 /**
@@ -62,8 +62,8 @@ fun SmaranNavHost() {
 
     ModalNavigationDrawer(
         drawerState = drawerState,
-        // The menu only belongs to the list pages, not the Add note / Add birthday forms.
-        gesturesEnabled = currentRoute != ADD_NOTE_ROUTE && currentRoute != ADD_BIRTHDAY_ROUTE,
+        // The menu only belongs to the list pages, not the Add note / Add occasion forms.
+        gesturesEnabled = currentRoute != ADD_NOTE_ROUTE && currentRoute != ADD_OCCASION_ROUTE,
         drawerContent = {
             ModalDrawerSheet {
                 Spacer(Modifier.height(Dimens.ItemSpacing))
@@ -90,9 +90,9 @@ fun SmaranNavHost() {
         NavHost(navController = navController, startDestination = TODAY_ROUTE) {
             todayScreen(onOpenMenu = openMenu, onAddNote = addNote)
             upcomingScreen(onOpenMenu = openMenu, onAddNote = addNote)
-            birthdaysScreen(onOpenMenu = openMenu, onAddBirthday = { navController.navigate(ADD_BIRTHDAY_ROUTE) })
+            occasionsScreen(onOpenMenu = openMenu, onAddOccasion = { navController.navigate(ADD_OCCASION_ROUTE) })
             addNoteScreen(onFinished = { navController.popBackStack() })
-            addBirthdayScreen(onFinished = { navController.popBackStack() })
+            addOccasionScreen(onFinished = { navController.popBackStack() })
         }
     }
 }

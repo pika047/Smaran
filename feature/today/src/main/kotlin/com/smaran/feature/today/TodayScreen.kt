@@ -84,14 +84,14 @@ internal fun TodayScreen(
                 Spacer(Modifier.height(Dimens.ItemSpacing))
             }
 
-            if (state.birthdays.isNotEmpty()) {
-                TodaysBirthdaysCard(state.birthdays.map { it.name })
+            if (state.occasions.isNotEmpty()) {
+                TodaysOccasionsCard(state.occasions)
                 Spacer(Modifier.height(Dimens.ItemSpacing))
             }
 
             when {
                 state.isLoading -> Unit
-                state.notes.isEmpty() && state.birthdays.isEmpty() -> Text(
+                state.notes.isEmpty() && state.occasions.isEmpty() -> Text(
                     stringResource(R.string.today_empty),
                     style = MaterialTheme.typography.bodyLarge,
                 )

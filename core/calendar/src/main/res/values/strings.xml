@@ -2,4 +2,5 @@
 <resources>
     <!-- Title of the yearly event added to the phone's calendar. -->
     <string name="calendar_birthday_title">%1$s\'s birthday</string>
+    <string name="calendar_anniversary_title">%1$s\'s anniversary</string>
 </resources>

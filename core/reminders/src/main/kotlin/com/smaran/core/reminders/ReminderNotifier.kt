@@ -11,13 +11,14 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.smaran.core.model.Birthday
+import com.smaran.core.model.Occasion
+import com.smaran.core.model.OccasionKind
 import com.smaran.core.model.Note
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Shows and removes reminder and birthday notifications. One notification per note or birthday. */
+/** Shows and removes reminder and occasion notifications. One notification per note or occasion. */
 @Singleton
 internal class ReminderNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -52,14 +53,18 @@ internal class ReminderNotifier @Inject constructor(
     }
 
     @SuppressLint("MissingPermission") // Checked by canNotify() just above.
-    fun showBirthday(birthday: Birthday) {
+    fun showOccasion(occasion: Occasion) {
         if (!canNotify(context)) return
-        ensureChannel()
-        val text = context.getString(R.string.birthday_notification_text, birthday.name)
+        ensureOccasionChannel()
+        val (titleRes, textRes) = when (occasion.kind) {
+            OccasionKind.Birthday -> R.string.birthday_notification_title to R.string.birthday_notification_text
+            OccasionKind.Anniversary -> R.string.anniversary_notification_title to R.string.anniversary_notification_text
+        }
+        val text = context.getString(textRes, occasion.name)
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(context, OCCASION_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_reminder)
-            .setContentTitle(context.getString(R.string.birthday_notification_title))
+            .setContentTitle(context.getString(titleRes))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -69,12 +74,12 @@ internal class ReminderNotifier @Inject constructor(
             .setContentIntent(openAppIntent())
             .build()
 
-        // A separate tag keeps birthday ids from clashing with note ids.
-        manager.notify(BIRTHDAY_TAG, notificationId(birthday.id), notification)
+        // A separate tag keeps occasion ids from clashing with note ids.
+        manager.notify(OCCASION_TAG, notificationId(occasion.id), notification)
     }
 
-    fun dismissBirthday(birthdayId: Long) {
-        manager.cancel(BIRTHDAY_TAG, notificationId(birthdayId))
+    fun dismissOccasion(occasionId: Long) {
+        manager.cancel(OCCASION_TAG, notificationId(occasionId))
     }
 
     private fun ensureChannel() {
@@ -90,6 +95,20 @@ internal class ReminderNotifier @Inject constructor(
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
+    /** Its own channel, so people can see and control "Special days" separately in system settings. */
+    private fun ensureOccasionChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val channel = NotificationChannel(
+            OCCASION_CHANNEL_ID,
+            context.getString(R.string.occasion_channel_name),
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = context.getString(R.string.occasion_channel_description)
+            lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+        }
+        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+    }
+
     private fun openAppIntent(): PendingIntent? {
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
         return PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_IMMUTABLE)
@@ -99,7 +118,8 @@ internal class ReminderNotifier @Inject constructor(
 
     private companion object {
         const val CHANNEL_ID = "reminders"
-        const val BIRTHDAY_TAG = "birthday"
+        const val OCCASION_TAG = "occasion"
+        const val OCCASION_CHANNEL_ID = "special_days"
     }
 }
 

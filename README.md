@@ -1,6 +1,6 @@
 # Smaran
 
-A simple, elderly-friendly Android app for notes and reminders. Add a note, choose when to be reminded, keep birthdays (also added to the phone calendar), and see today's tasks on the home screen.
+A simple, elderly-friendly Android app for notes and reminders. Add a note, choose when to be reminded, keep birthdays and anniversaries (also added to the phone calendar), and see today's tasks on the home screen.
 
 Status: early development. Android 8.0+ only, English first, built to add more languages later.
 
@@ -13,13 +13,13 @@ Status: early development. Android 8.0+ only, English first, built to add more l
 | `core:domain` | Use cases and repository interfaces (pure Kotlin, no Android) |
 | `core:data` | Encrypted Room database (SQLCipher) and repository implementations |
 | `core:security` | Android Keystore key handling |
-| `core:reminders` | Alarms, reminder and birthday notifications, rescheduling after restart |
-| `core:calendar` | Adds birthdays to the phone calendar as yearly events |
+| `core:reminders` | Alarms, reminder and special-day notifications, rescheduling after restart |
+| `core:calendar` | Adds birthdays and anniversaries to the phone calendar as yearly events |
 | `core:ui` | Large-text, high-contrast theme and shared components |
 | `feature:today` | Today's notes with a large Done button |
 | `feature:notes` | Adding a note and choosing when to be reminded |
 | `feature:upcoming` | Notes for tomorrow and later, grouped by day |
-| `feature:birthdays` | Birthdays list (soonest first) and adding a birthday |
+| `feature:occasions` | Special days (birthdays, anniversaries), soonest first, and adding one |
 
 Dependencies point inward: features depend on `core:domain` interfaces, and `core:data` implements them. Shared Gradle setup lives in `build-logic/` as convention plugins, so a new feature module needs only:
 
@@ -33,7 +33,7 @@ android { namespace = "com.smaran.feature.yourfeature" }
 - The database is encrypted with SQLCipher using a random 256-bit key, which is itself encrypted by an Android Keystore key.
 - No internet permission. CI fails if one appears in the merged manifest.
 - Backups and device transfer are turned off, so notes are never copied off the phone.
-- Birthdays are the one thing that leaves the app: with the person's permission, the name and date are written to the phone calendar, which may sync to their Google account. Without permission, birthdays stay only in Smaran.
+- Special days (birthdays, anniversaries) are the one thing that leaves the app: with the person's permission, the name and date are written to the phone calendar, which may sync to their Google account. Without permission, they stay only in Smaran.
 - Release builds are shrunk and obfuscated with R8 and have debug logging removed.
 
 ## Database changes

@@ -17,7 +17,7 @@
             android:name=".ReminderActionReceiver"
             android:exported="false" />
         <receiver
-            android:name=".BirthdayAlarmReceiver"
+            android:name=".OccasionAlarmReceiver"
             android:exported="false" />
 
         <!--

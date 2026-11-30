@@ -5,6 +5,10 @@
     <string name="reminder_title">Reminder</string>
     <string name="reminder_action_done">Done</string>
     <string name="reminder_action_snooze">Remind me in 1 hour</string>
+    <string name="occasion_channel_name">Special days</string>
+    <string name="occasion_channel_description">Birthdays and anniversaries, on the morning of the day.</string>
     <string name="birthday_notification_title">Birthday today</string>
     <string name="birthday_notification_text">Today is %1$s\'s birthday</string>
+    <string name="anniversary_notification_title">Anniversary today</string>
+    <string name="anniversary_notification_text">Today is %1$s\'s anniversary</string>
 </resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="occasions_title">Special days</string>
+    <string name="occasions_subtitle">Birthdays and anniversaries, soonest first</string>
+    <string name="occasions_empty">Nothing here yet. Tap \"Add special day\" to add a birthday or anniversary.</string>
+    <string name="occasions_add">Add special day</string>
+    <string name="occasions_today">today</string>
+    <string name="occasions_tomorrow">tomorrow</string>
+    <plurals name="occasions_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
+    <!-- For example: "3 December, in 4 days" -->
+    <string name="occasions_date_line">%1$s, %2$s</string>
+    <string name="occasion_title_birthday">%1$s\'s birthday</string>
+    <string name="occasion_title_anniversary">%1$s\'s anniversary</string>
+    <string name="occasions_turns">Turns %1$d</string>
+    <plurals name="occasions_years_together">
+        <item quantity="one">%1$d year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+    <string name="occasions_not_in_calendar">Only in Smaran, not in the phone calendar</string>
+    <string name="occasions_delete">Delete</string>
+    <!-- %1$s is for example "Ravi's birthday" -->
+    <string name="occasions_delete_title">Delete %1$s?</string>
+    <string name="occasions_delete_text">It will also be removed from the phone calendar.</string>
+    <string name="occasions_delete_confirm">Delete</string>
+    <string name="occasions_delete_keep">Keep it</string>
+
+    <string name="add_occasion_title">Add a special day</string>
+    <string name="add_occasion_kind_question">What is it?</string>
+    <string name="add_occasion_kind_birthday">Birthday</string>
+    <string name="add_occasion_kind_anniversary">Anniversary</string>
+    <string name="add_occasion_name_birthday">Whose birthday?</string>
+    <string name="add_occasion_name_anniversary">Whose anniversary? For example, Ravi and Sita</string>
+    <string name="add_occasion_pick_date">Pick the date</string>
+    <string name="add_occasion_date_chosen">Date: %1$s</string>
+    <string name="add_occasion_year_unknown">I don\'t know the year</string>
+    <string name="add_occasion_save">Save</string>
+    <string name="add_occasion_cancel">Cancel</string>
+    <string name="add_occasion_ok">OK</string>
+    <string name="add_occasion_error_name">Please write a name.</string>
+    <string name="add_occasion_error_name_long">Please keep the name under %1$d letters.</string>
+    <string name="add_occasion_error_date">Please pick the date.</string>
+    <string name="add_occasion_error_future">That date has not happened yet. Please pick a past date.</string>
+</resources>
