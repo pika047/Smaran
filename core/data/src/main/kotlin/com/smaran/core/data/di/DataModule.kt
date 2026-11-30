@@ -5,9 +5,13 @@ import androidx.room.Room
 import com.smaran.core.data.db.ALL_MIGRATIONS
 import com.smaran.core.data.db.OccasionDao
 import com.smaran.core.data.db.NoteDao
+import com.smaran.core.data.db.NotebookDao
 import com.smaran.core.data.db.SmaranDatabase
 import com.smaran.core.data.repository.OfflineOccasionRepository
 import com.smaran.core.data.repository.OfflineNoteRepository
+import com.smaran.core.data.repository.OfflineNotebookRepository
+import com.smaran.core.domain.notebook.NotebookReader
+import com.smaran.core.domain.notebook.NotebookWriter
 import com.smaran.core.domain.occasion.OccasionReader
 import com.smaran.core.domain.occasion.OccasionWriter
 import com.smaran.core.domain.repository.NoteReader
@@ -27,6 +31,8 @@ import javax.inject.Singleton
 internal abstract class DataModule {
     @Binds abstract fun bindNoteReader(impl: OfflineNoteRepository): NoteReader
     @Binds abstract fun bindNoteWriter(impl: OfflineNoteRepository): NoteWriter
+    @Binds abstract fun bindNotebookReader(impl: OfflineNotebookRepository): NotebookReader
+    @Binds abstract fun bindNotebookWriter(impl: OfflineNotebookRepository): NotebookWriter
     @Binds abstract fun bindOccasionReader(impl: OfflineOccasionRepository): OccasionReader
     @Binds abstract fun bindOccasionWriter(impl: OfflineOccasionRepository): OccasionWriter
 
@@ -49,6 +55,9 @@ internal abstract class DataModule {
 
         @Provides
         fun provideNoteDao(database: SmaranDatabase): NoteDao = database.noteDao()
+
+        @Provides
+        fun provideNotebookDao(database: SmaranDatabase): NotebookDao = database.notebookDao()
 
         @Provides
         fun provideOccasionDao(database: SmaranDatabase): OccasionDao = database.occasionDao()

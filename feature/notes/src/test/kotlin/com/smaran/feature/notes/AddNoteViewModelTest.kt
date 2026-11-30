@@ -56,19 +56,6 @@ class AddNoteViewModelTest {
     }
 
     @Test
-    fun `no reminder saves straight away`() {
-        viewModel.onTextChange("Buy milk")
-        viewModel.onTextDone()
-        assertEquals(AddNoteStep.ChooseDay, viewModel.uiState.value.step)
-
-        viewModel.onNoReminder()
-
-        assertTrue(viewModel.uiState.value.isSaved)
-        assertEquals(null, saved.single().remindAt)
-        assertTrue(scheduledIds.isEmpty())
-    }
-
-    @Test
     fun `tomorrow evening saves and schedules`() {
         viewModel.onTextChange("Call Ravi")
         viewModel.onTextDone()

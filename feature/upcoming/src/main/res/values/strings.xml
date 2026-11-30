@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="upcoming_title">Upcoming</string>
-    <string name="upcoming_subtitle">Notes for tomorrow and later</string>
-    <string name="upcoming_empty">Nothing planned yet. Notes you add for a later day will show here.</string>
-    <string name="upcoming_add_note">Add note</string>
+    <string name="upcoming_subtitle">Reminders for tomorrow and later</string>
+    <string name="upcoming_empty">Nothing planned yet. Reminders you add for a later day will show here.</string>
+    <string name="upcoming_add_note">Add reminder</string>
 </resources>

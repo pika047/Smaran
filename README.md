@@ -1,6 +1,6 @@
 # Smaran
 
-A simple, elderly-friendly Android app for notes and reminders. Add a note, choose when to be reminded, keep birthdays and anniversaries (also added to the phone calendar), and see today's tasks on the home screen.
+A simple, elderly-friendly Android app for notes and reminders. Add a reminder and choose when, keep plain notes, keep birthdays and anniversaries (also added to the phone calendar), and see today's tasks on the home screen.
 
 Status: early development. Android 8.0+ only, English first, built to add more languages later.
 
@@ -17,7 +17,8 @@ Status: early development. Android 8.0+ only, English first, built to add more l
 | `core:calendar` | Adds birthdays and anniversaries to the phone calendar as yearly events |
 | `core:ui` | Large-text, high-contrast theme and shared components |
 | `feature:today` | Today's notes with a large Done button |
-| `feature:notes` | Adding a note and choosing when to be reminded |
+| `feature:notes` | Adding a reminder: what, which day, what time |
+| `feature:notebook` | Notes section: plain notes with no reminder, to write, read, change and delete |
 | `feature:upcoming` | Notes for tomorrow and later, grouped by day |
 | `feature:occasions` | Special days (birthdays, anniversaries), soonest first, and adding one |
 

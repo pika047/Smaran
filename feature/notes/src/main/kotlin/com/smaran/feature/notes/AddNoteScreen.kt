@@ -81,7 +81,6 @@ internal fun AddNoteRoute(
         today = viewModel.today,
         onTextChange = viewModel::onTextChange,
         onTextDone = viewModel::onTextDone,
-        onNoReminder = viewModel::onNoReminder,
         onDayChosen = onDayChosen,
         onTimeChosen = viewModel::onTimeChosen,
         onBack = viewModel::onBack,
@@ -95,7 +94,6 @@ internal fun AddNoteScreen(
     today: LocalDate,
     onTextChange: (String) -> Unit,
     onTextDone: () -> Unit,
-    onNoReminder: () -> Unit,
     onDayChosen: (LocalDate) -> Unit,
     onTimeChosen: (LocalTime) -> Unit,
     onBack: () -> Unit,
@@ -113,7 +111,7 @@ internal fun AddNoteScreen(
         ) {
             when (state.step) {
                 AddNoteStep.Write -> WriteStep(state, onTextChange, onTextDone, onCancel)
-                AddNoteStep.ChooseDay -> ChooseDayStep(state, today, onNoReminder, onDayChosen, onBack)
+                AddNoteStep.ChooseDay -> ChooseDayStep(state, today, onDayChosen, onBack)
                 AddNoteStep.ChooseTime -> ChooseTimeStep(state, onTimeChosen, onBack)
             }
         }
@@ -156,7 +154,6 @@ private fun ColumnScope.WriteStep(
 private fun ColumnScope.ChooseDayStep(
     state: AddNoteUiState,
     today: LocalDate,
-    onNoReminder: () -> Unit,
     onDayChosen: (LocalDate) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -168,12 +165,6 @@ private fun ColumnScope.ChooseDayStep(
     BigButton(stringResource(R.string.add_note_today), { onDayChosen(today) }, icon = Icons.Filled.Notifications)
     BigButton(stringResource(R.string.add_note_tomorrow), { onDayChosen(today.plusDays(1)) }, icon = Icons.Filled.Notifications)
     BigButton(stringResource(R.string.add_note_pick_date), { showDatePicker = true }, icon = Icons.Filled.DateRange)
-    BigButton(
-        text = stringResource(R.string.add_note_no_reminder),
-        onClick = onNoReminder,
-        primary = false,
-        enabled = !state.isSaving,
-    )
     BigButton(stringResource(R.string.add_note_back), onBack, icon = Icons.AutoMirrored.Filled.ArrowBack, primary = false)
 
     if (showDatePicker) {

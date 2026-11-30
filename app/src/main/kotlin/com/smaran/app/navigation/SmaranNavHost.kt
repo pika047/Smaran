@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Star
@@ -32,6 +33,11 @@ import com.smaran.feature.occasions.ADD_OCCASION_ROUTE
 import com.smaran.feature.occasions.OCCASIONS_ROUTE
 import com.smaran.feature.occasions.addOccasionScreen
 import com.smaran.feature.occasions.occasionsScreen
+import com.smaran.feature.notebook.NOTEBOOK_EDIT_ROUTE
+import com.smaran.feature.notebook.NOTEBOOK_ROUTE
+import com.smaran.feature.notebook.notebookEditRoute
+import com.smaran.feature.notebook.notebookEditScreen
+import com.smaran.feature.notebook.notebookScreen
 import com.smaran.feature.notes.ADD_NOTE_ROUTE
 import com.smaran.feature.notes.addNoteScreen
 import com.smaran.feature.today.TODAY_ROUTE
@@ -44,6 +50,7 @@ import kotlinx.coroutines.launch
 private enum class MenuDestination(val route: String, val label: Int, val icon: ImageVector) {
     Today(TODAY_ROUTE, R.string.menu_today, Icons.Filled.Home),
     Upcoming(UPCOMING_ROUTE, R.string.menu_upcoming, Icons.Filled.DateRange),
+    Notebook(NOTEBOOK_ROUTE, R.string.menu_notebook, Icons.Filled.Create),
     Occasions(OCCASIONS_ROUTE, R.string.menu_occasions, Icons.Filled.Star),
 }
 
@@ -62,8 +69,8 @@ fun SmaranNavHost() {
 
     ModalNavigationDrawer(
         drawerState = drawerState,
-        // The menu only belongs to the list pages, not the Add note / Add occasion forms.
-        gesturesEnabled = currentRoute != ADD_NOTE_ROUTE && currentRoute != ADD_OCCASION_ROUTE,
+        // The menu only belongs to the list pages, not to the forms for adding or writing.
+        gesturesEnabled = currentRoute !in FORM_ROUTES,
         drawerContent = {
             ModalDrawerSheet {
                 Spacer(Modifier.height(Dimens.ItemSpacing))
@@ -93,9 +100,13 @@ fun SmaranNavHost() {
             occasionsScreen(onOpenMenu = openMenu, onAddOccasion = { navController.navigate(ADD_OCCASION_ROUTE) })
             addNoteScreen(onFinished = { navController.popBackStack() })
             addOccasionScreen(onFinished = { navController.popBackStack() })
+            notebookScreen(onOpenMenu = openMenu, onOpenNote = { id -> navController.navigate(notebookEditRoute(id)) })
+            notebookEditScreen(onFinished = { navController.popBackStack() })
         }
     }
 }
+
+private val FORM_ROUTES = setOf(ADD_NOTE_ROUTE, ADD_OCCASION_ROUTE, NOTEBOOK_EDIT_ROUTE)
 
 /** Switches between menu pages without piling them up, so Back from any page returns to Today. */
 private fun NavHostController.goTo(route: String) {

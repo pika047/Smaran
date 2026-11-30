@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_title">Notes</string>
+    <string name="notebook_subtitle">Things to keep, with no reminder</string>
+    <string name="notebook_empty">No notes yet. Tap \"New note\" to write one.</string>
+    <string name="notebook_new">New note</string>
+    <!-- %1$s is a date, for example "30 November 2026" -->
+    <string name="notebook_changed_on">Last changed %1$s</string>
+
+    <string name="notebook_edit_new_title">New note</string>
+    <string name="notebook_edit_title">Note</string>
+    <string name="notebook_edit_field_label">Write your note</string>
+    <string name="notebook_edit_save">Save</string>
+    <string name="notebook_edit_cancel">Cancel</string>
+    <string name="notebook_edit_delete">Delete note</string>
+    <string name="notebook_edit_error_empty">Please write something first.</string>
+    <string name="notebook_edit_error_too_long">This note is too long. Please keep it under %1$d letters.</string>
+
+    <string name="notebook_delete_title">Delete this note?</string>
+    <string name="notebook_delete_text">It can\'t be brought back.</string>
+    <string name="notebook_delete_confirm">Delete</string>
+    <string name="notebook_delete_keep">Keep it</string>
+</resources>
