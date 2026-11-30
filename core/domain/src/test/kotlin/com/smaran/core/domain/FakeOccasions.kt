@@ -25,9 +25,9 @@ class FakeOccasionRepository : OccasionReader, OccasionWriter {
 
     override suspend fun get(id: Long): Occasion? = items.value.firstOrNull { it.id == id }
 
-    override suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay, year: Int?): Long {
+    override suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay): Long {
         val id = nextId++
-        items.value = items.value + Occasion(id, kind, name, monthDay, year, calendarEventId = null)
+        items.value = items.value + Occasion(id, kind, name, monthDay, calendarEventId = null)
         return id
     }
 

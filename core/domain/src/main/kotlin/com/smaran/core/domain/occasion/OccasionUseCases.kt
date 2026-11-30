@@ -22,14 +22,13 @@ class AddOccasionUseCase @Inject constructor(
     private val scheduleNext: ScheduleNextOccasionUseCase,
     private val clock: Clock,
 ) {
-    suspend operator fun invoke(kind: OccasionKind, name: String, monthDay: MonthDay, year: Int?): Result {
+    suspend operator fun invoke(kind: OccasionKind, name: String, monthDay: MonthDay): Result {
         val cleaned = name.trim()
         if (cleaned.isEmpty()) return Result.EmptyName
         if (cleaned.length > MAX_NAME_LENGTH) return Result.NameTooLong(MAX_NAME_LENGTH)
         val today = LocalDate.now(clock)
-        if (year != null && monthDay.inYear(year).isAfter(today)) return Result.InFuture
 
-        val id = writer.add(kind, cleaned, monthDay, year)
+        val id = writer.add(kind, cleaned, monthDay)
         val eventId = calendar.addYearly(kind = kind, name = cleaned, monthDay = monthDay, firstYear = today.year)
         if (eventId != null) writer.setCalendarEventId(id, eventId)
         scheduleNext(id, notifyTodayIfLate = true)
@@ -40,7 +39,6 @@ class AddOccasionUseCase @Inject constructor(
         data class Added(val id: Long, val addedToCalendar: Boolean) : Result
         data object EmptyName : Result
         data class NameTooLong(val maxLength: Int) : Result
-        data object InFuture : Result
     }
 
     companion object {

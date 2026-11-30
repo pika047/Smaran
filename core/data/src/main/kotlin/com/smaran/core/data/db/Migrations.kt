@@ -44,4 +44,26 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
     }
 }
 
-internal val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+/** Version 4 stops keeping a year for special days: only the day and month are stored. */
+internal val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `occasions_new` (" +
+                "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "`kind` TEXT NOT NULL, " +
+                "`name` TEXT NOT NULL, " +
+                "`month` INTEGER NOT NULL, " +
+                "`day` INTEGER NOT NULL, " +
+                "`calendarEventId` INTEGER)",
+        )
+        db.execSQL(
+            "INSERT INTO `occasions_new` (`id`, `kind`, `name`, `month`, `day`, `calendarEventId`) " +
+                "SELECT `id`, `kind`, `name`, `month`, `day`, `calendarEventId` FROM `occasions`",
+        )
+        db.execSQL("DROP TABLE `occasions`")
+        db.execSQL("ALTER TABLE `occasions_new` RENAME TO `occasions`")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_occasions_month_day` ON `occasions` (`month`, `day`)")
+    }
+}
+
+internal val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)

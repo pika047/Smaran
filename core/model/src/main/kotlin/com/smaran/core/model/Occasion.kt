@@ -8,7 +8,7 @@ enum class OccasionKind { Birthday, Anniversary }
 /**
  * A day that comes round every year, such as a birthday or a wedding anniversary.
  * [name] is whose day it is, for example "Ravi" or "Ravi and Sita".
- * [year] is optional because people often know the day but not the year.
+ * Only the day and month are kept: no year, so no ages are stored.
  * [calendarEventId] is set when it was also added to the phone's calendar.
  */
 data class Occasion(
@@ -16,6 +16,5 @@ data class Occasion(
     val kind: OccasionKind,
     val name: String,
     val monthDay: MonthDay,
-    val year: Int?,
     val calendarEventId: Long?,
 )

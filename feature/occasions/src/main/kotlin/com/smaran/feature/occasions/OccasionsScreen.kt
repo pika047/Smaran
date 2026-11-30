@@ -154,16 +154,6 @@ private fun OccasionCard(upcoming: UpcomingOccasion, onDelete: () -> Unit) {
         Column(Modifier.padding(Dimens.ScreenPadding)) {
             Text(occasionTitle(occasion.kind, occasion.name), style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.occasions_date_line, dateText, whenText), style = MaterialTheme.typography.bodyLarge)
-            occasion.year?.let { firstYear ->
-                val years = upcoming.nextDate.year - firstYear
-                Text(
-                    when (occasion.kind) {
-                        OccasionKind.Birthday -> stringResource(R.string.occasions_turns, years)
-                        OccasionKind.Anniversary -> pluralStringResource(R.plurals.occasions_years_together, years, years)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
             if (occasion.calendarEventId == null) {
                 Text(
                     stringResource(R.string.occasions_not_in_calendar),

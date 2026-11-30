@@ -17,7 +17,7 @@ interface OccasionReader {
 
 interface OccasionWriter {
     /** Saves a new occasion and returns its id. */
-    suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay, year: Int?): Long
+    suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay): Long
 
     suspend fun setCalendarEventId(id: Long, eventId: Long?)
 

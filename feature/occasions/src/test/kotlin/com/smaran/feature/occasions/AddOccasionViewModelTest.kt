@@ -18,13 +18,11 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.time.Clock
 import java.time.Instant
-import java.time.LocalDate
 import java.time.MonthDay
 import java.time.ZoneOffset
 
@@ -36,8 +34,8 @@ class AddOccasionViewModelTest {
         override fun observeOn(monthDay: MonthDay): Flow<List<Occasion>> = observeAll()
         override suspend fun getAll(): List<Occasion> = saved
         override suspend fun get(id: Long): Occasion? = saved.firstOrNull { it.id == id }
-        override suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay, year: Int?): Long {
-            saved += Occasion(saved.size + 1L, kind, name, monthDay, year, null)
+        override suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay): Long {
+            saved += Occasion(saved.size + 1L, kind, name, monthDay, null)
             return saved.size.toLong()
         }
         override suspend fun setCalendarEventId(id: Long, eventId: Long?) = Unit
@@ -58,7 +56,7 @@ class AddOccasionViewModelTest {
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         val scheduleNext = ScheduleNextOccasionUseCase(repo, alarms, clock)
-        viewModel = AddOccasionViewModel(AddOccasionUseCase(repo, calendar, scheduleNext, clock), clock)
+        viewModel = AddOccasionViewModel(AddOccasionUseCase(repo, calendar, scheduleNext, clock))
     }
 
     @After
@@ -75,27 +73,24 @@ class AddOccasionViewModelTest {
     }
 
     @Test
-    fun `saving keeps the year unless it is marked unknown`() {
+    fun `saving keeps the kind, name, day and month`() {
         viewModel.onNameChange("Ravi")
-        viewModel.onDateChosen(LocalDate.of(1950, 12, 3))
+        viewModel.onDayChosen(MonthDay.of(12, 3))
         assertTrue(viewModel.validate())
         viewModel.save()
 
         assertTrue(viewModel.uiState.value.isSaved)
-        assertEquals(1950, saved.single().year)
         assertEquals(OccasionKind.Birthday, saved.single().kind)
         assertEquals(MonthDay.of(12, 3), saved.single().monthDay)
     }
 
     @Test
-    fun `year unknown saves only the day and month`() {
+    fun `an anniversary on 29 February can be saved`() {
         viewModel.onKindChange(OccasionKind.Anniversary)
         viewModel.onNameChange("Asha and Vikram")
-        viewModel.onDateChosen(LocalDate.of(2000, 2, 29))
-        viewModel.onYearUnknownChange(true)
+        viewModel.onDayChosen(MonthDay.of(2, 29))
         viewModel.save()
 
-        assertNull(saved.single().year)
         assertEquals(OccasionKind.Anniversary, saved.single().kind)
         assertEquals(MonthDay.of(2, 29), saved.single().monthDay)
     }

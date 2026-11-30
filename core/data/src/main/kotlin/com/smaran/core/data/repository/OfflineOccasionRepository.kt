@@ -27,14 +27,13 @@ internal class OfflineOccasionRepository @Inject constructor(
 
     override suspend fun get(id: Long): Occasion? = dao.getById(id)?.toModel()
 
-    override suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay, year: Int?): Long =
+    override suspend fun add(kind: OccasionKind, name: String, monthDay: MonthDay): Long =
         dao.insert(
             OccasionEntity(
                 kind = kind,
                 name = name,
                 month = monthDay.monthValue,
                 day = monthDay.dayOfMonth,
-                year = year,
                 calendarEventId = null,
             ),
         )

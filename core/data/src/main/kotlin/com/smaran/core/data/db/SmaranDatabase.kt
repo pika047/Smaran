@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
  * Every schema change bumps [version] and adds a hand-written migration to [ALL_MIGRATIONS],
  * so people never lose notes when they update the app.
  */
-@Database(entities = [NoteEntity::class, OccasionEntity::class], version = 3, exportSchema = true)
+@Database(entities = [NoteEntity::class, OccasionEntity::class], version = 4, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class SmaranDatabase : RoomDatabase() {
     abstract fun noteDao(): NoteDao

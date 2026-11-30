@@ -15,8 +15,7 @@ data class OccasionEntity(
     val name: String,
     val month: Int,
     val day: Int,
-    val year: Int?,
     val calendarEventId: Long?,
 )
 
-fun OccasionEntity.toModel() = Occasion(id, kind, name, MonthDay.of(month, day), year, calendarEventId)
+fun OccasionEntity.toModel() = Occasion(id, kind, name, MonthDay.of(month, day), calendarEventId)

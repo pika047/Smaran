@@ -45,7 +45,7 @@ class OccasionUseCasesTest {
 
     @Test
     fun `adding saves it, adds it to the calendar and sets a 9 AM notification`() = runTest {
-        val result = addOccasion()(Birthday, "  Ravi  ", MonthDay.of(12, 3), 1950)
+        val result = addOccasion()(Birthday, "  Ravi  ", MonthDay.of(12, 3))
 
         val added = result as AddOccasionUseCase.Result.Added
         assertTrue(added.addedToCalendar)
@@ -60,7 +60,7 @@ class OccasionUseCasesTest {
     fun `without calendar permission the occasion is still saved and notified`() = runTest {
         calendar.allowed = false
 
-        val added = addOccasion()(Birthday, "Ravi", MonthDay.of(12, 3), null) as AddOccasionUseCase.Result.Added
+        val added = addOccasion()(Birthday, "Ravi", MonthDay.of(12, 3)) as AddOccasionUseCase.Result.Added
 
         assertEquals(false, added.addedToCalendar)
         assertNull(repo.get(added.id)!!.calendarEventId)
@@ -68,18 +68,17 @@ class OccasionUseCasesTest {
     }
 
     @Test
-    fun `empty names, long names and future years are refused`() = runTest {
+    fun `empty and very long names are refused`() = runTest {
         val add = addOccasion()
-        assertEquals(AddOccasionUseCase.Result.EmptyName, add(Birthday, "   ", MonthDay.of(1, 1), null))
-        assertEquals(AddOccasionUseCase.Result.NameTooLong(100), add(Birthday, "a".repeat(101), MonthDay.of(1, 1), null))
-        assertEquals(AddOccasionUseCase.Result.InFuture, add(Birthday, "Baby", MonthDay.of(12, 25), 2026))
+        assertEquals(AddOccasionUseCase.Result.EmptyName, add(Birthday, "   ", MonthDay.of(1, 1)))
+        assertEquals(AddOccasionUseCase.Result.NameTooLong(100), add(Birthday, "a".repeat(101), MonthDay.of(1, 1)))
         assertTrue(repo.getAll().isEmpty())
     }
 
     @Test
     fun `an occasion today before 9 AM is notified today, after 9 AM next year`() = runTest {
         val early = clockAt("2026-11-26T02:00:00Z") // 07:30 in India
-        val id = (addOccasion(early)(Birthday, "Asha", MonthDay.of(11, 26), null) as AddOccasionUseCase.Result.Added).id
+        val id = (addOccasion(early)(Birthday, "Asha", MonthDay.of(11, 26)) as AddOccasionUseCase.Result.Added).id
         assertEquals(Instant.parse("2026-11-26T03:30:00Z"), alarms.scheduled[id])
 
         scheduleNext(clock)(id) // 15:30, so today's notification has passed
@@ -88,7 +87,7 @@ class OccasionUseCasesTest {
 
     @Test
     fun `adding a day that is today after 9 AM notifies straight away`() = runTest {
-        val added = addOccasion()(Anniversary, "Ravi and Sita", MonthDay.of(11, 26), 1975)
+        val added = addOccasion()(Anniversary, "Ravi and Sita", MonthDay.of(11, 26))
         val id = (added as AddOccasionUseCase.Result.Added).id
 
         assertEquals(Instant.parse("2026-11-26T10:00:00Z"), alarms.scheduled[id])
@@ -97,7 +96,7 @@ class OccasionUseCasesTest {
 
     @Test
     fun `deleting removes the calendar event and the notification`() = runTest {
-        val id = (addOccasion()(Birthday, "Ravi", MonthDay.of(12, 3), null) as AddOccasionUseCase.Result.Added).id
+        val id = (addOccasion()(Birthday, "Ravi", MonthDay.of(12, 3)) as AddOccasionUseCase.Result.Added).id
 
         DeleteOccasionUseCase(repo, repo, calendar, alarms)(id)
 
@@ -108,8 +107,8 @@ class OccasionUseCasesTest {
 
     @Test
     fun `rescheduling sets every occasion again`() = runTest {
-        repo.add(Birthday, "A", MonthDay.of(1, 5), null)
-        repo.add(Birthday, "B", MonthDay.of(6, 7), null)
+        repo.add(Birthday, "A", MonthDay.of(1, 5))
+        repo.add(Birthday, "B", MonthDay.of(6, 7))
 
         assertEquals(2, scheduleNext().all())
         assertEquals(2, alarms.scheduled.size)
@@ -117,9 +116,9 @@ class OccasionUseCasesTest {
 
     @Test
     fun `upcoming is soonest first and today shows 29 February on 28 February`() = runTest {
-        repo.add(Birthday, "Later", MonthDay.of(3, 1), null)
-        repo.add(Birthday, "Leap", MonthDay.of(2, 29), null)
-        repo.add(Birthday, "Soon", MonthDay.of(12, 1), null)
+        repo.add(Birthday, "Later", MonthDay.of(3, 1))
+        repo.add(Birthday, "Leap", MonthDay.of(2, 29))
+        repo.add(Birthday, "Soon", MonthDay.of(12, 1))
         val feb28 = clockAt("2027-02-28T05:00:00Z")
 
         val upcoming = ObserveUpcomingOccasionsUseCase(repo, clock)().first()

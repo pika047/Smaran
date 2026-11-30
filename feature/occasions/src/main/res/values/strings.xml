@@ -14,11 +14,6 @@
     <string name="occasions_date_line">%1$s, %2$s</string>
     <string name="occasion_title_birthday">%1$s\'s birthday</string>
     <string name="occasion_title_anniversary">%1$s\'s anniversary</string>
-    <string name="occasions_turns">Turns %1$d</string>
-    <plurals name="occasions_years_together">
-        <item quantity="one">%1$d year</item>
-        <item quantity="other">%1$d years</item>
-    </plurals>
     <string name="occasions_not_in_calendar">Only in Smaran, not in the phone calendar</string>
     <string name="occasions_delete">Delete</string>
     <!-- %1$s is for example "Ravi's birthday" -->
@@ -33,14 +28,17 @@
     <string name="add_occasion_kind_anniversary">Anniversary</string>
     <string name="add_occasion_name_birthday">Whose birthday?</string>
     <string name="add_occasion_name_anniversary">Whose anniversary? For example, Ravi and Sita</string>
-    <string name="add_occasion_pick_date">Pick the date</string>
+    <string name="add_occasion_pick_date">Pick the day</string>
     <string name="add_occasion_date_chosen">Date: %1$s</string>
-    <string name="add_occasion_year_unknown">I don\'t know the year</string>
     <string name="add_occasion_save">Save</string>
     <string name="add_occasion_cancel">Cancel</string>
     <string name="add_occasion_ok">OK</string>
     <string name="add_occasion_error_name">Please write a name.</string>
     <string name="add_occasion_error_name_long">Please keep the name under %1$d letters.</string>
     <string name="add_occasion_error_date">Please pick the date.</string>
-    <string name="add_occasion_error_future">That date has not happened yet. Please pick a past date.</string>
+
+    <string name="month_day_pick_month">Which month?</string>
+    <!-- %1$s is the month, for example "December" -->
+    <string name="month_day_pick_day">Which day in %1$s?</string>
+    <string name="month_day_back">Back to months</string>
 </resources>
