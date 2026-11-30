@@ -15,7 +15,10 @@ internal object ReminderIntents {
     const val ACTION_DONE = "com.smaran.reminders.DONE"
     const val ACTION_SNOOZE = "com.smaran.reminders.SNOOZE"
 
+    const val ACTION_BIRTHDAY = "com.smaran.reminders.BIRTHDAY"
+
     private const val SCHEME = "smaran-reminder"
+    private const val BIRTHDAY_SCHEME = "smaran-birthday"
 
     fun alarm(context: Context, noteId: Long): PendingIntent =
         broadcast(context, ReminderAlarmReceiver::class.java, ACTION_FIRE, noteId)
@@ -26,12 +29,26 @@ internal object ReminderIntents {
     fun snooze(context: Context, noteId: Long): PendingIntent =
         broadcast(context, ReminderActionReceiver::class.java, ACTION_SNOOZE, noteId)
 
-    fun noteId(intent: Intent): Long? = intent.data?.schemeSpecificPart?.toLongOrNull()
+    fun birthdayAlarm(context: Context, birthdayId: Long): PendingIntent =
+        broadcast(context, BirthdayAlarmReceiver::class.java, ACTION_BIRTHDAY, birthdayId, BIRTHDAY_SCHEME)
 
-    private fun broadcast(context: Context, receiver: Class<*>, action: String, noteId: Long): PendingIntent {
+    fun noteId(intent: Intent): Long? = idFrom(intent, SCHEME)
+
+    fun birthdayId(intent: Intent): Long? = idFrom(intent, BIRTHDAY_SCHEME)
+
+    private fun idFrom(intent: Intent, scheme: String): Long? =
+        intent.data?.takeIf { it.scheme == scheme }?.schemeSpecificPart?.toLongOrNull()
+
+    private fun broadcast(
+        context: Context,
+        receiver: Class<*>,
+        action: String,
+        id: Long,
+        scheme: String = SCHEME,
+    ): PendingIntent {
         val intent = Intent(context, receiver)
             .setAction(action)
-            .setData(Uri.fromParts(SCHEME, noteId.toString(), null))
+            .setData(Uri.fromParts(scheme, id.toString(), null))
         return PendingIntent.getBroadcast(
             context,
             0,

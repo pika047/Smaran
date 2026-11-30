@@ -3,4 +3,5 @@
     <string name="app_name">Smaran</string>
     <string name="menu_today">Today</string>
     <string name="menu_upcoming">Upcoming</string>
+    <string name="menu_birthdays">Birthdays</string>
 </resources>

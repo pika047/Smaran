@@ -7,4 +7,5 @@
     <string name="today_turn_on_notifications">Turn on notifications</string>
     <string name="today_exact_alarms_off">Reminders may arrive a few minutes late.</string>
     <string name="today_allow_on_time">Allow on-time reminders</string>
+    <string name="today_birthday">Today is %1$s\'s birthday</string>
 </resources>

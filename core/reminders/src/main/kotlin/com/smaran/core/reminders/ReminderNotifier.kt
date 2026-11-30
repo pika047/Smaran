@@ -11,12 +11,13 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.smaran.core.model.Birthday
 import com.smaran.core.model.Note
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Shows and removes reminder notifications. One notification per note. */
+/** Shows and removes reminder and birthday notifications. One notification per note or birthday. */
 @Singleton
 internal class ReminderNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -50,6 +51,32 @@ internal class ReminderNotifier @Inject constructor(
         manager.cancel(notificationId(noteId))
     }
 
+    @SuppressLint("MissingPermission") // Checked by canNotify() just above.
+    fun showBirthday(birthday: Birthday) {
+        if (!canNotify(context)) return
+        ensureChannel()
+        val text = context.getString(R.string.birthday_notification_text, birthday.name)
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_reminder)
+            .setContentTitle(context.getString(R.string.birthday_notification_title))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_EVENT)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setAutoCancel(true)
+            .setContentIntent(openAppIntent())
+            .build()
+
+        // A separate tag keeps birthday ids from clashing with note ids.
+        manager.notify(BIRTHDAY_TAG, notificationId(birthday.id), notification)
+    }
+
+    fun dismissBirthday(birthdayId: Long) {
+        manager.cancel(BIRTHDAY_TAG, notificationId(birthdayId))
+    }
+
     private fun ensureChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
@@ -72,6 +99,7 @@ internal class ReminderNotifier @Inject constructor(
 
     private companion object {
         const val CHANNEL_ID = "reminders"
+        const val BIRTHDAY_TAG = "birthday"
     }
 }
 

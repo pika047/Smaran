@@ -84,12 +84,18 @@ internal fun TodayScreen(
                 Spacer(Modifier.height(Dimens.ItemSpacing))
             }
 
+            if (state.birthdays.isNotEmpty()) {
+                TodaysBirthdaysCard(state.birthdays.map { it.name })
+                Spacer(Modifier.height(Dimens.ItemSpacing))
+            }
+
             when {
                 state.isLoading -> Unit
-                state.notes.isEmpty() -> Text(
+                state.notes.isEmpty() && state.birthdays.isEmpty() -> Text(
                     stringResource(R.string.today_empty),
                     style = MaterialTheme.typography.bodyLarge,
                 )
+                state.notes.isEmpty() -> Unit
                 else -> LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(Dimens.ItemSpacing),
                     contentPadding = PaddingValues(bottom = Dimens.ItemSpacing),

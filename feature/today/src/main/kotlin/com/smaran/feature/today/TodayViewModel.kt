@@ -2,9 +2,11 @@ package com.smaran.feature.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.smaran.core.domain.birthday.ObserveTodaysBirthdaysUseCase
 import com.smaran.core.domain.reminder.ReminderPermissions
 import com.smaran.core.domain.usecase.ObserveTodayNotesUseCase
 import com.smaran.core.domain.usecase.SetNoteDoneUseCase
+import com.smaran.core.model.Birthday
 import com.smaran.core.model.Note
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +25,7 @@ enum class ReminderWarning { NotificationsOff, ExactAlarmsOff }
 data class TodayUiState(
     val date: LocalDate,
     val notes: List<Note> = emptyList(),
+    val birthdays: List<Birthday> = emptyList(),
     val isLoading: Boolean = true,
     val warning: ReminderWarning? = null,
 )
@@ -30,6 +33,7 @@ data class TodayUiState(
 @HiltViewModel
 class TodayViewModel @Inject constructor(
     observeTodayNotes: ObserveTodayNotesUseCase,
+    observeTodaysBirthdays: ObserveTodaysBirthdaysUseCase,
     private val setNoteDone: SetNoteDoneUseCase,
     private val permissions: ReminderPermissions,
     private val clock: Clock,
@@ -38,8 +42,8 @@ class TodayViewModel @Inject constructor(
     private val currentWarning = MutableStateFlow(readWarning())
 
     val uiState: StateFlow<TodayUiState> =
-        combine(observeTodayNotes(), currentWarning) { notes, warning ->
-            TodayUiState(LocalDate.now(clock), notes, isLoading = false, warning = warning)
+        combine(observeTodayNotes(), observeTodaysBirthdays(), currentWarning) { notes, birthdays, warning ->
+            TodayUiState(LocalDate.now(clock), notes, birthdays, isLoading = false, warning = warning)
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),

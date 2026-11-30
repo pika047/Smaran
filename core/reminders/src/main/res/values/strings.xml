@@ -5,4 +5,6 @@
     <string name="reminder_title">Reminder</string>
     <string name="reminder_action_done">Done</string>
     <string name="reminder_action_snooze">Remind me in 1 hour</string>
+    <string name="birthday_notification_title">Birthday today</string>
+    <string name="birthday_notification_text">Today is %1$s\'s birthday</string>
 </resources>
