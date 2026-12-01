@@ -27,6 +27,7 @@ class AddNoteViewModelTest {
     private val writer = object : NoteWriter {
         override suspend fun add(note: NewNote): Long = saved.add(note).let { saved.size.toLong() }
         override suspend fun setDone(id: Long, done: Boolean) = Unit
+        override suspend fun setSnoozedUntil(id: Long, until: Instant?) = Unit
         override suspend fun delete(id: Long) = Unit
     }
     private val scheduler = object : ReminderScheduler {

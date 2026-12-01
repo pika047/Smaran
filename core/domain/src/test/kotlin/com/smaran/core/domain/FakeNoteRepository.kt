@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import java.time.Instant
 import java.time.LocalDate
 
 class FakeNoteRepository : NoteReader, NoteWriter {
@@ -37,6 +38,10 @@ class FakeNoteRepository : NoteReader, NoteWriter {
 
     override suspend fun setDone(id: Long, done: Boolean) {
         notes.update { list -> list.map { if (it.id == id) it.copy(isDone = done) else it } }
+    }
+
+    override suspend fun setSnoozedUntil(id: Long, until: Instant?) {
+        notes.update { list -> list.map { if (it.id == id) it.copy(snoozedUntil = until) else it } }
     }
 
     override suspend fun delete(id: Long) {

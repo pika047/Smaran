@@ -2,8 +2,9 @@ package com.smaran.core.domain.occasion
 
 import com.smaran.core.model.Occasion
 import com.smaran.core.model.OccasionKind
+import com.smaran.core.domain.usecase.todayFlow
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
@@ -103,8 +104,7 @@ class ObserveUpcomingOccasionsUseCase @Inject constructor(
     private val reader: OccasionReader,
     private val clock: Clock,
 ) {
-    operator fun invoke(): Flow<List<UpcomingOccasion>> = reader.observeAll().map { list ->
-        val today = LocalDate.now(clock)
+    operator fun invoke(): Flow<List<UpcomingOccasion>> = combine(reader.observeAll(), clock.todayFlow()) { list, today ->
         list.map { occasion ->
             val next = occasion.monthDay.nextOnOrAfter(today)
             UpcomingOccasion(occasion, next, ChronoUnit.DAYS.between(today, next))
@@ -117,8 +117,7 @@ class ObserveTodaysOccasionsUseCase @Inject constructor(
     private val reader: OccasionReader,
     private val clock: Clock,
 ) {
-    operator fun invoke(): Flow<List<Occasion>> = reader.observeAll().map { list ->
-        val today = LocalDate.now(clock)
+    operator fun invoke(): Flow<List<Occasion>> = combine(reader.observeAll(), clock.todayFlow()) { list, today ->
         list.filter { it.monthDay.isCelebratedOn(today) }
     }
 }

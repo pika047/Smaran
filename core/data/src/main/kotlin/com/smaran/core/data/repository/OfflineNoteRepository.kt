@@ -9,6 +9,7 @@ import com.smaran.core.model.NewNote
 import com.smaran.core.model.Note
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -33,6 +34,8 @@ internal class OfflineNoteRepository @Inject constructor(
     override suspend fun add(note: NewNote): Long = dao.insert(note.toEntity())
 
     override suspend fun setDone(id: Long, done: Boolean) = dao.setDone(id, done)
+
+    override suspend fun setSnoozedUntil(id: Long, until: Instant?) = dao.setSnoozedUntil(id, until)
 
     override suspend fun delete(id: Long) = dao.delete(id)
 }
