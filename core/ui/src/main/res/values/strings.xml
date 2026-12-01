@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_menu">Menu</string>
+    <string name="ui_mark_done">Done</string>
+    <string name="ui_undo_done">Undo</string>
+    <string name="ui_remind_at">Reminder at %1$s</string>
+    <string name="ui_note_done_state">Finished</string>
+
+    <string name="ui_time_title">Choose a time</string>
+    <string name="ui_ok">OK</string>
+    <string name="ui_cancel">Cancel</string>
+</resources>

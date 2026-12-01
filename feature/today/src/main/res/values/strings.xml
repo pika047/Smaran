@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="today_title">Today</string>
-    <string name="today_add_note">Add note</string>
-    <string name="today_empty">Nothing for today. Tap \"Add note\" to write one.</string>
-    <string name="today_mark_done">Done</string>
-    <string name="today_undo_done">Undo</string>
-    <string name="today_remind_at">Reminder at %1$s</string>
-    <string name="today_note_done_state">Finished</string>
+    <string name="today_add_note">Add reminder</string>
+    <string name="today_empty">Nothing for today. Tap \"Add reminder\" to add one.</string>
     <string name="today_notifications_off">Reminders can\'t pop up because notifications are turned off for Smaran.</string>
     <string name="today_turn_on_notifications">Turn on notifications</string>
     <string name="today_exact_alarms_off">Reminders may arrive a few minutes late.</string>
     <string name="today_allow_on_time">Allow on-time reminders</string>
+    <string name="today_birthday">Today is %1$s\'s birthday</string>
+    <string name="today_anniversary">Today is %1$s\'s anniversary</string>
 </resources>

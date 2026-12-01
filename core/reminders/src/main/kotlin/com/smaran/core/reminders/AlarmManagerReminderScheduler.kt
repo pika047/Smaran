@@ -1,6 +1,7 @@
 package com.smaran.core.reminders
 
 import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
 import androidx.core.content.getSystemService
@@ -19,29 +20,30 @@ internal class AlarmManagerReminderScheduler @Inject constructor(
     private val alarmManager: AlarmManager = requireNotNull(context.getSystemService())
 
     override fun schedule(noteId: Long, at: Instant) {
-        val pendingIntent = ReminderIntents.alarm(context, noteId)
-        val triggerAt = at.toEpochMilli()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
-            try {
-                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
-                return
-            } catch (e: SecurityException) {
-                // Permission was withdrawn between the check and the call; fall through.
-            }
-        }
-        // Without permission, ask Android to fire within a 10-minute window instead.
-        alarmManager.setWindow(AlarmManager.RTC_WAKEUP, triggerAt, INEXACT_WINDOW_MS, pendingIntent)
+        alarmManager.setReminderAlarm(at, ReminderIntents.alarm(context, noteId))
     }
 
     override fun cancel(noteId: Long) {
         alarmManager.cancel(ReminderIntents.alarm(context, noteId))
         notifier.dismiss(noteId)
     }
-
-    private companion object {
-        const val INEXACT_WINDOW_MS = 10 * 60 * 1000L
-    }
 }
 
 internal fun canScheduleExact(alarmManager: AlarmManager): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
+
+private const val INEXACT_WINDOW_MS = 10 * 60 * 1000L
+
+/** Fires [operation] at [at], exactly if allowed, otherwise within a 10-minute window. */
+internal fun AlarmManager.setReminderAlarm(at: Instant, operation: PendingIntent) {
+    val triggerAt = at.toEpochMilli()
+    if (canScheduleExact(this)) {
+        try {
+            setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, operation)
+            return
+        } catch (e: SecurityException) {
+            // Permission was withdrawn between the check and the call; fall through.
+        }
+    }
+    setWindow(AlarmManager.RTC_WAKEUP, triggerAt, INEXACT_WINDOW_MS, operation)
+}

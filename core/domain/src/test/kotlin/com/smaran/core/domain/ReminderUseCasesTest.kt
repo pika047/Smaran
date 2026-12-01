@@ -23,7 +23,7 @@ class ReminderUseCasesTest {
     private val scheduler = FakeReminderScheduler()
     private val addNote = AddNoteUseCase(repo, scheduler, clock)
     private val setDone = SetNoteDoneUseCase(repo, repo, scheduler, clock)
-    private val snooze = SnoozeReminderUseCase(repo, scheduler, clock)
+    private val snooze = SnoozeReminderUseCase(repo, repo, scheduler, clock)
     private val today = LocalDate.of(2026, 11, 26)
 
     private suspend fun addWithReminder(text: String, date: LocalDate, time: LocalTime): Long =
@@ -83,5 +83,32 @@ class ReminderUseCasesTest {
         assertEquals(1, count)
         assertEquals(setOf(future), scheduler.scheduled.keys)
         assertTrue(scheduler.scheduled.getValue(future).isAfter(now))
+    }
+
+    @Test
+    fun `a snooze survives a restart`() = runTest {
+        val id = addWithReminder("Doctor", today, LocalTime.of(15, 45))
+        // The reminder goes off at 15:45 and is snoozed then.
+        val atReminder = Clock.fixed(Instant.parse("2026-11-26T10:15:00Z"), zone)
+        SnoozeReminderUseCase(repo, repo, scheduler, atReminder)(id)
+
+        // The phone restarts at 16:00: alarms are gone and are set again.
+        val afterRestart = FakeReminderScheduler()
+        val atRestart = Clock.fixed(Instant.parse("2026-11-26T10:30:00Z"), zone)
+        RescheduleRemindersUseCase(repo, afterRestart, atRestart)()
+
+        assertEquals(Instant.parse("2026-11-26T11:15:00Z"), afterRestart.scheduled[id])
+    }
+
+    @Test
+    fun `done clears a snooze so undo does not bring it back`() = runTest {
+        val id = addWithReminder("Doctor", today, LocalTime.of(15, 45))
+        val atReminder = Clock.fixed(Instant.parse("2026-11-26T10:15:00Z"), zone)
+        SnoozeReminderUseCase(repo, repo, scheduler, atReminder)(id)
+
+        SetNoteDoneUseCase(repo, repo, scheduler, atReminder)(id, true)
+        SetNoteDoneUseCase(repo, repo, scheduler, atReminder)(id, false)
+
+        assertFalse(scheduler.scheduled.containsKey(id))
     }
 }

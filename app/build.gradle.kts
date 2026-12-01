@@ -31,8 +31,12 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:security"))
     implementation(project(":core:reminders"))
+    implementation(project(":core:calendar"))
     implementation(project(":feature:today"))
     implementation(project(":feature:notes"))
+    implementation(project(":feature:upcoming"))
+    implementation(project(":feature:occasions"))
+    implementation(project(":feature:notebook"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

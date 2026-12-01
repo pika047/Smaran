@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
+import java.time.Instant
 import java.time.LocalDate
 
 @Dao
@@ -17,6 +18,14 @@ interface NoteDao {
     )
     fun observeByDate(date: LocalDate): Flow<List<NoteEntity>>
 
+    @Query(
+        """
+        SELECT * FROM notes WHERE date >= :from
+        ORDER BY date ASC, isDone ASC, remindAt IS NULL ASC, remindAt ASC, createdAt ASC
+        """,
+    )
+    fun observeFrom(from: LocalDate): Flow<List<NoteEntity>>
+
     @Query("SELECT * FROM notes WHERE id = :id")
     suspend fun getById(id: Long): NoteEntity?
 
@@ -28,6 +37,9 @@ interface NoteDao {
 
     @Query("UPDATE notes SET isDone = :done WHERE id = :id")
     suspend fun setDone(id: Long, done: Boolean)
+
+    @Query("UPDATE notes SET snoozedUntil = :until WHERE id = :id")
+    suspend fun setSnoozedUntil(id: Long, until: Instant?)
 
     @Query("DELETE FROM notes WHERE id = :id")
     suspend fun delete(id: Long)

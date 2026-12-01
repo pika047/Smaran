@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Smaran</string>
+    <string name="menu_today">Today</string>
+    <string name="menu_upcoming">Upcoming</string>
+    <string name="menu_notebook">Notes</string>
+    <string name="menu_occasions">Special days</string>
 </resources>

@@ -21,7 +21,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,9 +30,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.smaran.core.ui.component.BigButton
+import com.smaran.core.ui.component.TimeChooserDialog
 import com.smaran.core.ui.theme.Dimens
 import java.time.Instant
 import java.time.LocalDate
@@ -83,7 +81,6 @@ internal fun AddNoteRoute(
         today = viewModel.today,
         onTextChange = viewModel::onTextChange,
         onTextDone = viewModel::onTextDone,
-        onNoReminder = viewModel::onNoReminder,
         onDayChosen = onDayChosen,
         onTimeChosen = viewModel::onTimeChosen,
         onBack = viewModel::onBack,
@@ -97,7 +94,6 @@ internal fun AddNoteScreen(
     today: LocalDate,
     onTextChange: (String) -> Unit,
     onTextDone: () -> Unit,
-    onNoReminder: () -> Unit,
     onDayChosen: (LocalDate) -> Unit,
     onTimeChosen: (LocalTime) -> Unit,
     onBack: () -> Unit,
@@ -115,7 +111,7 @@ internal fun AddNoteScreen(
         ) {
             when (state.step) {
                 AddNoteStep.Write -> WriteStep(state, onTextChange, onTextDone, onCancel)
-                AddNoteStep.ChooseDay -> ChooseDayStep(state, today, onNoReminder, onDayChosen, onBack)
+                AddNoteStep.ChooseDay -> ChooseDayStep(state, today, onDayChosen, onBack)
                 AddNoteStep.ChooseTime -> ChooseTimeStep(state, onTimeChosen, onBack)
             }
         }
@@ -158,7 +154,6 @@ private fun ColumnScope.WriteStep(
 private fun ColumnScope.ChooseDayStep(
     state: AddNoteUiState,
     today: LocalDate,
-    onNoReminder: () -> Unit,
     onDayChosen: (LocalDate) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -170,12 +165,6 @@ private fun ColumnScope.ChooseDayStep(
     BigButton(stringResource(R.string.add_note_today), { onDayChosen(today) }, icon = Icons.Filled.Notifications)
     BigButton(stringResource(R.string.add_note_tomorrow), { onDayChosen(today.plusDays(1)) }, icon = Icons.Filled.Notifications)
     BigButton(stringResource(R.string.add_note_pick_date), { showDatePicker = true }, icon = Icons.Filled.DateRange)
-    BigButton(
-        text = stringResource(R.string.add_note_no_reminder),
-        onClick = onNoReminder,
-        primary = false,
-        enabled = !state.isSaving,
-    )
     BigButton(stringResource(R.string.add_note_back), onBack, icon = Icons.AutoMirrored.Filled.ArrowBack, primary = false)
 
     if (showDatePicker) {
@@ -209,7 +198,6 @@ private fun ColumnScope.ChooseDayStep(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ColumnScope.ChooseTimeStep(
     state: AddNoteUiState,
@@ -244,23 +232,14 @@ private fun ColumnScope.ChooseTimeStep(
     BigButton(stringResource(R.string.add_note_back), onBack, icon = Icons.AutoMirrored.Filled.ArrowBack, primary = false)
 
     if (showTimePicker) {
-        val pickerState = rememberTimePickerState(
-            initialHour = AddNoteViewModel.MORNING.hour,
-            initialMinute = 0,
+        TimeChooserDialog(
+            initial = AddNoteViewModel.MORNING,
             is24Hour = DateFormat.is24HourFormat(context),
-        )
-        AlertDialog(
-            onDismissRequest = { showTimePicker = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    showTimePicker = false
-                    onTimeChosen(LocalTime.of(pickerState.hour, pickerState.minute))
-                }) { Text(stringResource(R.string.dialog_ok)) }
+            onConfirm = { time ->
+                showTimePicker = false
+                onTimeChosen(time)
             },
-            dismissButton = {
-                TextButton(onClick = { showTimePicker = false }) { Text(stringResource(R.string.dialog_cancel)) }
-            },
-            text = { TimePicker(state = pickerState) },
+            onDismiss = { showTimePicker = false },
         )
     }
 }

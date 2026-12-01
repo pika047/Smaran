@@ -5,8 +5,8 @@ import androidx.navigation.compose.composable
 
 const val TODAY_ROUTE = "today"
 
-fun NavGraphBuilder.todayScreen(onAddNote: () -> Unit) {
+fun NavGraphBuilder.todayScreen(onOpenMenu: () -> Unit, onAddNote: () -> Unit) {
     composable(TODAY_ROUTE) {
-        TodayRoute(onAddNote = onAddNote)
+        TodayRoute(onOpenMenu = onOpenMenu, onAddNote = onAddNote)
     }
 }
