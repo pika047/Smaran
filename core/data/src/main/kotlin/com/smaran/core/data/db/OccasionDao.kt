@@ -20,6 +20,12 @@ interface OccasionDao {
     suspend fun getById(id: Long): OccasionEntity?
 
     @Insert
+    suspend fun insertAll(occasions: List<OccasionEntity>)
+
+    @Query("DELETE FROM occasions")
+    suspend fun deleteAll()
+
+    @Insert
     suspend fun insert(occasion: OccasionEntity): Long
 
     @Query("UPDATE occasions SET calendarEventId = :eventId WHERE id = :id")

@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
@@ -29,6 +30,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.smaran.app.R
 import com.smaran.core.ui.theme.Dimens
+import com.smaran.feature.backup.BACKUP_ROUTE
+import com.smaran.feature.backup.backupScreen
 import com.smaran.feature.occasions.ADD_OCCASION_ROUTE
 import com.smaran.feature.occasions.OCCASIONS_ROUTE
 import com.smaran.feature.occasions.addOccasionScreen
@@ -52,6 +55,7 @@ private enum class MenuDestination(val route: String, val label: Int, val icon: 
     Upcoming(UPCOMING_ROUTE, R.string.menu_upcoming, Icons.Filled.DateRange),
     Notebook(NOTEBOOK_ROUTE, R.string.menu_notebook, Icons.Filled.Create),
     Occasions(OCCASIONS_ROUTE, R.string.menu_occasions, Icons.Filled.Star),
+    Backup(BACKUP_ROUTE, R.string.menu_backup, Icons.Filled.Refresh),
 }
 
 /**
@@ -102,6 +106,7 @@ fun SmaranNavHost() {
             addOccasionScreen(onFinished = { navController.popBackStack() })
             notebookScreen(onOpenMenu = openMenu, onOpenNote = { id -> navController.navigate(notebookEditRoute(id)) })
             notebookEditScreen(onFinished = { navController.popBackStack() })
+            backupScreen(onOpenMenu = openMenu)
         }
     }
 }

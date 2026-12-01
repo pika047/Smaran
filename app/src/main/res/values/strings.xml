@@ -5,4 +5,5 @@
     <string name="menu_upcoming">Upcoming</string>
     <string name="menu_notebook">Notes</string>
     <string name="menu_occasions">Special days</string>
+    <string name="menu_backup">Backup</string>
 </resources>
