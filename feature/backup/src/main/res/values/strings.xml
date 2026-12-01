@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup</string>
+    <string name="backup_subtitle">Keep a copy of everything in your Google account, so it comes back on a new phone.</string>
+    <string name="backup_privacy">The copy goes into a hidden part of your Google Drive that only Smaran can open. Nothing is sent unless you tap a button below.</string>
+
+    <string name="backup_checking">Checking…</string>
+    <string name="backup_not_connected">No Google account chosen yet. Tap a button below and choose your account.</string>
+    <!-- %1$s is an email address -->
+    <string name="backup_account">Google account: %1$s</string>
+    <string name="backup_account_unknown">Google account connected</string>
+    <!-- %1$s is a date and time, for example "1 December 2026, 10:30 am" -->
+    <string name="backup_last">Last backup: %1$s</string>
+    <string name="backup_none_yet">No backup yet.</string>
+
+    <string name="backup_now">Back up to Google Drive</string>
+    <string name="backup_restore">Restore from Google Drive</string>
+    <string name="backup_working_backup">Backing up…</string>
+    <string name="backup_working_restore">Bringing back your notes…</string>
+
+    <!-- %1$d reminders, %2$d notes, %3$d special days -->
+    <string name="backup_done">Backed up. %1$d reminders, %2$d notes and %3$d special days are safe in Google Drive.</string>
+    <string name="backup_restored">Done. %1$d reminders, %2$d notes and %3$d special days are back on this phone.</string>
+    <string name="backup_nothing_to_back_up">There is nothing on this phone to back up yet.</string>
+    <string name="backup_no_backup_found">No backup was found in this Google account.</string>
+    <string name="backup_error_no_internet">Could not reach Google Drive. Please check the internet and try again.</string>
+    <string name="backup_error_storage_full">Your Google Drive is full, so the backup could not be saved.</string>
+    <string name="backup_error_declined">Smaran needs your permission to use Google Drive. Tap the button again to choose your account.</string>
+    <string name="backup_error_unavailable">Google services are not available on this phone, so backup cannot be used.</string>
+    <string name="backup_error_newer_app">This backup was made by a newer Smaran. Please update the app, then try again.</string>
+    <string name="backup_error_unreadable">The backup could not be read. Your notes on this phone have not been changed.</string>
+    <string name="backup_error_unknown">Something went wrong. Please try again later.</string>
+
+    <string name="backup_confirm_title">Replace the notes on this phone?</string>
+    <!-- %1$s is a date and time -->
+    <string name="backup_confirm_text">Everything on this phone will be replaced with the backup from %1$s.</string>
+    <string name="backup_confirm_yes">Replace</string>
+    <string name="backup_confirm_no">Keep this phone\'s notes</string>
+</resources>

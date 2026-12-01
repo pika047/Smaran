@@ -9,4 +9,6 @@ build/
 .cxx
 .kotlin/
 *.keystore
+# Shared debug key, so test builds from CI keep one signature (Google sign-in is tied to it).
+!app/debug.keystore
 *.jks
