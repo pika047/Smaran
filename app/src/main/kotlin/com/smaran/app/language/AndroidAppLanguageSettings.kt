@@ -4,6 +4,7 @@ import android.app.LocaleManager
 import android.content.Context
 import android.os.Build
 import android.os.LocaleList
+import androidx.annotation.RequiresApi
 import com.smaran.core.domain.settings.AppLanguageSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -33,5 +34,6 @@ internal class AndroidAppLanguageSettings @Inject constructor(
         return true
     }
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun localeManager(): LocaleManager = context.getSystemService(LocaleManager::class.java)
 }
