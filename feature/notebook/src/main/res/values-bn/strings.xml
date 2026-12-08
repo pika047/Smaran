@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_title">নোট</string>
+    <string name="notebook_subtitle">রেখে দেওয়ার কথা, রিমাইন্ডার ছাড়া</string>
+    <string name="notebook_empty">এখনও কোনো নোট নেই। লিখতে \"নতুন নোট\" চাপুন।</string>
+    <string name="notebook_new">নতুন নোট</string>
+    <string name="notebook_changed_on">শেষ বদল %1$s</string>
+    <string name="notebook_edit_new_title">নতুন নোট</string>
+    <string name="notebook_edit_title">নোট</string>
+    <string name="notebook_edit_field_label">আপনার নোট লিখুন</string>
+    <string name="notebook_edit_save">সেভ করুন</string>
+    <string name="notebook_edit_cancel">বাতিল</string>
+    <string name="notebook_edit_delete">নোট মুছুন</string>
+    <string name="notebook_edit_error_empty">অনুগ্রহ করে আগে কিছু লিখুন।</string>
+    <string name="notebook_edit_error_too_long">নোটটি খুব বড়। অনুগ্রহ করে %1$d অক্ষরের কম রাখুন।</string>
+    <string name="notebook_delete_title">এই নোটটি মুছবেন?</string>
+    <string name="notebook_delete_text">এটি আর ফেরত আনা যাবে না।</string>
+    <string name="notebook_delete_confirm">মুছুন</string>
+    <string name="notebook_delete_keep">থাক</string>
+</resources>

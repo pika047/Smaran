@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_today">இன்று</string>
+    <string name="menu_upcoming">வரவிருப்பவை</string>
+    <string name="menu_notebook">குறிப்புகள்</string>
+    <string name="menu_occasions">சிறப்பு நாட்கள்</string>
+    <string name="menu_language">மொழி · Language</string>
+</resources>

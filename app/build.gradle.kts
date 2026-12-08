@@ -37,6 +37,7 @@ dependencies {
     implementation(project(":feature:upcoming"))
     implementation(project(":feature:occasions"))
     implementation(project(":feature:notebook"))
+    implementation(project(":feature:settings"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

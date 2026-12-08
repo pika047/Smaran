@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_title">आज</string>
+    <string name="today_add_note">आठवण जोडा</string>
+    <string name="today_empty">आजसाठी काही नाही. जोडण्यासाठी \"आठवण जोडा\" दाबा.</string>
+    <string name="today_notifications_off">Smaran साठी सूचना बंद असल्यामुळे आठवणी दिसू शकत नाहीत.</string>
+    <string name="today_turn_on_notifications">सूचना सुरू करा</string>
+    <string name="today_exact_alarms_off">आठवणी काही मिनिटे उशिरा येऊ शकतात.</string>
+    <string name="today_allow_on_time">वेळेवर आठवणींना परवानगी द्या</string>
+    <string name="today_birthday">आज %1$s यांचा वाढदिवस आहे</string>
+    <string name="today_anniversary">आज %1$s यांचा लग्नाचा वाढदिवस आहे</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_name">रिमाइंडर</string>
+    <string name="reminder_channel_description">आपके नोट्स के रिमाइंडर, आपके चुने हुए समय पर।</string>
+    <string name="reminder_title">रिमाइंडर</string>
+    <string name="reminder_action_done">हो गया</string>
+    <string name="reminder_action_snooze">1 घंटे बाद याद दिलाएँ</string>
+    <string name="occasion_channel_name">खास दिन</string>
+    <string name="occasion_channel_description">जन्मदिन और सालगिरह, उसी दिन सुबह।</string>
+    <string name="birthday_notification_title">आज जन्मदिन है</string>
+    <string name="birthday_notification_text">आज %1$s का जन्मदिन है</string>
+    <string name="anniversary_notification_title">आज सालगिरह है</string>
+    <string name="anniversary_notification_text">आज %1$s की सालगिरह है</string>
+</resources>

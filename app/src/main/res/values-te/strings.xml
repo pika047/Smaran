@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_today">ఈరోజు</string>
+    <string name="menu_upcoming">రాబోయేవి</string>
+    <string name="menu_notebook">నోట్స్</string>
+    <string name="menu_occasions">ప్రత్యేక రోజులు</string>
+    <string name="menu_language">భాష · Language</string>
+</resources>

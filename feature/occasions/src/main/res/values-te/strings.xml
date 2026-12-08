@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="occasions_title">ప్రత్యేక రోజులు</string>
+    <string name="occasions_subtitle">పుట్టినరోజులు, పెళ్లిరోజులు, దగ్గరివి ముందు</string>
+    <string name="occasions_empty">ఇక్కడ ఇంకా ఏమీ లేదు. పుట్టినరోజు లేదా పెళ్లిరోజు జోడించడానికి \"ప్రత్యేక రోజు జోడించు\" నొక్కండి.</string>
+    <string name="occasions_add">ప్రత్యేక రోజు జోడించు</string>
+    <string name="occasions_today">ఈరోజు</string>
+    <string name="occasions_tomorrow">రేపు</string>
+    <plurals name="occasions_in_days">
+        <item quantity="one">%1$d రోజులో</item>
+        <item quantity="other">%1$d రోజుల్లో</item>
+    </plurals>
+    <string name="occasions_date_line">%1$s, %2$s</string>
+    <string name="occasion_title_birthday">%1$s పుట్టినరోజు</string>
+    <string name="occasion_title_anniversary">%1$s పెళ్లిరోజు</string>
+    <string name="occasions_not_in_calendar">Smaranలో మాత్రమే, ఫోన్ క్యాలెండర్‌లో లేదు</string>
+    <string name="occasions_delete">తొలగించు</string>
+    <string name="occasions_delete_title">%1$s తొలగించాలా?</string>
+    <string name="occasions_delete_text">ఇది ఫోన్ క్యాలెండర్ నుండి కూడా తీసివేయబడుతుంది.</string>
+    <string name="occasions_delete_confirm">తొలగించు</string>
+    <string name="occasions_delete_keep">ఉంచు</string>
+    <string name="add_occasion_title">ప్రత్యేక రోజు జోడించండి</string>
+    <string name="add_occasion_kind_question">ఇది ఏమిటి?</string>
+    <string name="add_occasion_kind_birthday">పుట్టినరోజు</string>
+    <string name="add_occasion_kind_anniversary">పెళ్లిరోజు</string>
+    <string name="add_occasion_name_birthday">ఎవరి పుట్టినరోజు?</string>
+    <string name="add_occasion_name_anniversary">ఎవరి పెళ్లిరోజు? ఉదాహరణకు, రవి మరియు సీత</string>
+    <string name="add_occasion_pick_date">రోజు ఎంచుకోండి</string>
+    <string name="add_occasion_date_chosen">తేదీ: %1$s</string>
+    <string name="add_occasion_save">సేవ్ చేయి</string>
+    <string name="add_occasion_cancel">రద్దు చేయి</string>
+    <string name="add_occasion_ok">సరే</string>
+    <string name="add_occasion_error_name">దయచేసి పేరు రాయండి.</string>
+    <string name="add_occasion_error_name_long">దయచేసి పేరును %1$d అక్షరాల లోపు ఉంచండి.</string>
+    <string name="add_occasion_error_date">దయచేసి తేదీ ఎంచుకోండి.</string>
+    <string name="month_day_pick_month">ఏ నెల?</string>
+    <string name="month_day_pick_day">%1$sలో ఏ రోజు?</string>
+    <string name="month_day_back">నెలలకు వెనక్కి</string>
+</resources>

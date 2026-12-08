@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upcoming_title">पुढील</string>
+    <string name="upcoming_subtitle">उद्याच्या आणि नंतरच्या आठवणी</string>
+    <string name="upcoming_empty">अजून काही ठरलेले नाही. नंतरच्या दिवसांसाठी जोडलेल्या आठवणी इथे दिसतील.</string>
+    <string name="upcoming_add_note">आठवण जोडा</string>
+</resources>

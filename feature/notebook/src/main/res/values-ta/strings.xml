@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_title">குறிப்புகள்</string>
+    <string name="notebook_subtitle">நினைவூட்டல் இல்லாமல் வைத்துக்கொள்ள வேண்டியவை</string>
+    <string name="notebook_empty">இன்னும் குறிப்புகள் இல்லை. எழுத \"புதிய குறிப்பு\" என்பதைத் தட்டவும்.</string>
+    <string name="notebook_new">புதிய குறிப்பு</string>
+    <string name="notebook_changed_on">கடைசியாக மாற்றியது %1$s</string>
+    <string name="notebook_edit_new_title">புதிய குறிப்பு</string>
+    <string name="notebook_edit_title">குறிப்பு</string>
+    <string name="notebook_edit_field_label">உங்கள் குறிப்பை எழுதுங்கள்</string>
+    <string name="notebook_edit_save">சேமி</string>
+    <string name="notebook_edit_cancel">ரத்துசெய்</string>
+    <string name="notebook_edit_delete">குறிப்பை நீக்கு</string>
+    <string name="notebook_edit_error_empty">முதலில் ஏதாவது எழுதுங்கள்.</string>
+    <string name="notebook_edit_error_too_long">இந்தக் குறிப்பு மிக நீளமாக உள்ளது. %1$d எழுத்துகளுக்குள் வைக்கவும்.</string>
+    <string name="notebook_delete_title">இந்தக் குறிப்பை நீக்கவா?</string>
+    <string name="notebook_delete_text">இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="notebook_delete_confirm">நீக்கு</string>
+    <string name="notebook_delete_keep">வைத்திரு</string>
+</resources>
