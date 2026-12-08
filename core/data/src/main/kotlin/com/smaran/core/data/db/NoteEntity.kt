@@ -17,9 +17,10 @@ data class NoteEntity(
     val remindAt: LocalTime?,
     val isDone: Boolean,
     val createdAt: Instant,
+    val snoozedUntil: Instant? = null,
 )
 
-fun NoteEntity.toModel() = Note(id, text, date, remindAt, isDone, createdAt)
+fun NoteEntity.toModel() = Note(id, text, date, remindAt, isDone, createdAt, snoozedUntil)
 
 fun NewNote.toEntity() = NoteEntity(
     text = text,

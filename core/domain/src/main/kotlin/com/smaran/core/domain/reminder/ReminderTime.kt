@@ -13,3 +13,14 @@ fun reminderInstant(date: LocalDate, time: LocalTime, zone: ZoneId): Instant =
 
 fun Note.reminderInstant(zone: ZoneId): Instant? =
     remindAt?.let { reminderInstant(date, it, zone) }
+
+/**
+ * When this note's alarm should next go off after [now]: the earlier of its reminder time and
+ * its snooze, ignoring any that has passed. Null if done or nothing is ahead.
+ */
+fun Note.nextAlarmAfter(now: Instant, zone: ZoneId): Instant? {
+    if (isDone) return null
+    return listOfNotNull(reminderInstant(zone), snoozedUntil)
+        .filter { it.isAfter(now) }
+        .minOrNull()
+}

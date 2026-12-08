@@ -1,7 +1,7 @@
 package com.smaran.core.domain.usecase
 
 import com.smaran.core.domain.reminder.ReminderScheduler
-import com.smaran.core.domain.reminder.reminderInstant
+import com.smaran.core.domain.reminder.nextAlarmAfter
 import com.smaran.core.domain.repository.NoteReader
 import com.smaran.core.domain.repository.NoteWriter
 import java.time.Clock
@@ -21,10 +21,11 @@ class SetNoteDoneUseCase @Inject constructor(
     suspend operator fun invoke(id: Long, done: Boolean) {
         writer.setDone(id, done)
         if (done) {
+            writer.setSnoozedUntil(id, null)
             scheduler.cancel(id)
             return
         }
-        val fireAt = reader.getNote(id)?.reminderInstant(clock.zone) ?: return
-        if (fireAt.isAfter(Instant.now(clock))) scheduler.schedule(id, fireAt)
+        val fireAt = reader.getNote(id)?.nextAlarmAfter(Instant.now(clock), clock.zone) ?: return
+        scheduler.schedule(id, fireAt)
     }
 }

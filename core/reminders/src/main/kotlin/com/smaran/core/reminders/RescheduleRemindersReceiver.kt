@@ -2,19 +2,24 @@ package com.smaran.core.reminders
 
 import android.content.Context
 import android.content.Intent
+import com.smaran.core.domain.occasion.ScheduleNextOccasionUseCase
 import com.smaran.core.domain.usecase.RescheduleRemindersUseCase
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-/** Sets every future reminder again after a restart, app update, or clock / time zone change. */
+/** Sets every future reminder and occasion notification again after a restart, app update, or clock / time zone change. */
 @AndroidEntryPoint
 internal class RescheduleRemindersReceiver : HiltBroadcastReceiver() {
     @Inject lateinit var reschedule: RescheduleRemindersUseCase
+    @Inject lateinit var scheduleOccasions: ScheduleNextOccasionUseCase
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action !in HANDLED_ACTIONS) return
-        runAsync { reschedule() }
+        runAsync {
+            reschedule()
+            scheduleOccasions.all()
+        }
     }
 
     private companion object {

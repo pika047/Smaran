@@ -58,8 +58,6 @@ class AddNoteViewModel @Inject constructor(
         _uiState.update { if (error != null) it.copy(error = error) else it.copy(step = AddNoteStep.ChooseDay) }
     }
 
-    fun onNoReminder() = save(date = null, time = null)
-
     fun onDayChosen(date: LocalDate) {
         _uiState.update { it.copy(reminderDate = date, step = AddNoteStep.ChooseTime, error = null) }
     }

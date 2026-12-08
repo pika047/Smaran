@@ -11,12 +11,14 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.smaran.core.model.Occasion
+import com.smaran.core.model.OccasionKind
 import com.smaran.core.model.Note
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Shows and removes reminder notifications. One notification per note. */
+/** Shows and removes reminder and occasion notifications. One notification per note or occasion. */
 @Singleton
 internal class ReminderNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -50,6 +52,36 @@ internal class ReminderNotifier @Inject constructor(
         manager.cancel(notificationId(noteId))
     }
 
+    @SuppressLint("MissingPermission") // Checked by canNotify() just above.
+    fun showOccasion(occasion: Occasion) {
+        if (!canNotify(context)) return
+        ensureOccasionChannel()
+        val (titleRes, textRes) = when (occasion.kind) {
+            OccasionKind.Birthday -> R.string.birthday_notification_title to R.string.birthday_notification_text
+            OccasionKind.Anniversary -> R.string.anniversary_notification_title to R.string.anniversary_notification_text
+        }
+        val text = context.getString(textRes, occasion.name)
+
+        val notification = NotificationCompat.Builder(context, OCCASION_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_reminder)
+            .setContentTitle(context.getString(titleRes))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_EVENT)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setAutoCancel(true)
+            .setContentIntent(openAppIntent())
+            .build()
+
+        // A separate tag keeps occasion ids from clashing with note ids.
+        manager.notify(OCCASION_TAG, notificationId(occasion.id), notification)
+    }
+
+    fun dismissOccasion(occasionId: Long) {
+        manager.cancel(OCCASION_TAG, notificationId(occasionId))
+    }
+
     private fun ensureChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
@@ -58,6 +90,20 @@ internal class ReminderNotifier @Inject constructor(
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
             description = context.getString(R.string.reminder_channel_description)
+            lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+        }
+        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+    }
+
+    /** Its own channel, so people can see and control "Special days" separately in system settings. */
+    private fun ensureOccasionChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val channel = NotificationChannel(
+            OCCASION_CHANNEL_ID,
+            context.getString(R.string.occasion_channel_name),
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = context.getString(R.string.occasion_channel_description)
             lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
         }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
@@ -72,6 +118,8 @@ internal class ReminderNotifier @Inject constructor(
 
     private companion object {
         const val CHANNEL_ID = "reminders"
+        const val OCCASION_TAG = "occasion"
+        const val OCCASION_CHANNEL_ID = "special_days"
     }
 }
 
