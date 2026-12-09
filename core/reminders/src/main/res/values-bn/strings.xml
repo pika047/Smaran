@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_name">রিমাইন্ডার</string>
+    <string name="reminder_channel_description">আপনার নোটের রিমাইন্ডার, আপনার বেছে নেওয়া সময়ে।</string>
+    <string name="reminder_title">রিমাইন্ডার</string>
+    <string name="reminder_action_done">হয়ে গেছে</string>
+    <string name="reminder_action_snooze">১ ঘণ্টা পরে আবার মনে করান</string>
+    <string name="occasion_channel_name">বিশেষ দিন</string>
+    <string name="occasion_channel_description">জন্মদিন ও বিবাহবার্ষিকী, সেই দিন সকালে।</string>
+    <string name="birthday_notification_title">আজ জন্মদিন</string>
+    <string name="birthday_notification_text">আজ %1$s-এর জন্মদিন</string>
+    <string name="anniversary_notification_title">আজ বিবাহবার্ষিকী</string>
+    <string name="anniversary_notification_text">আজ %1$s-এর বিবাহবার্ষিকী</string>
+</resources>

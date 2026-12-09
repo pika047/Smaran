@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_menu">মেনু</string>
+    <string name="ui_mark_done">হয়ে গেছে</string>
+    <string name="ui_undo_done">ফিরিয়ে নিন</string>
+    <string name="ui_remind_at">রিমাইন্ডার: %1$s</string>
+    <string name="ui_note_done_state">সম্পূর্ণ</string>
+    <string name="ui_time_title">সময় বেছে নিন</string>
+    <string name="ui_ok">ঠিক আছে</string>
+    <string name="ui_cancel">বাতিল</string>
+</resources>

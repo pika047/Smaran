@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upcoming_title">আসন্ন</string>
+    <string name="upcoming_subtitle">আগামীকাল ও তার পরের রিমাইন্ডার</string>
+    <string name="upcoming_empty">এখনও কিছু ঠিক করা নেই। পরের দিনের জন্য যোগ করা রিমাইন্ডার এখানে দেখা যাবে।</string>
+    <string name="upcoming_add_note">রিমাইন্ডার যোগ করুন</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_note_title">नया रिमाइंडर</string>
+    <string name="add_note_field_label">मैं आपको किस बात की याद दिलाऊँ?</string>
+    <string name="add_note_next">आगे</string>
+    <string name="add_note_back">पीछे</string>
+    <string name="add_note_cancel">रद्द करें</string>
+    <string name="add_note_error_empty">कृपया पहले कुछ लिखें।</string>
+    <string name="add_note_error_too_long">यह रिमाइंडर बहुत लंबा है। कृपया इसे %1$d अक्षरों से कम रखें।</string>
+    <string name="add_note_when_title">मैं आपको कब याद दिलाऊँ?</string>
+    <string name="add_note_today">आज</string>
+    <string name="add_note_tomorrow">कल</string>
+    <string name="add_note_pick_date">तारीख़ चुनें</string>
+    <string name="add_note_time_title">%1$s को किस समय?</string>
+    <string name="add_note_morning">सुबह, %1$s</string>
+    <string name="add_note_afternoon">दोपहर, %1$s</string>
+    <string name="add_note_evening">शाम, %1$s</string>
+    <string name="add_note_pick_time">समय चुनें</string>
+    <string name="add_note_error_past">यह समय निकल चुका है। कृपया बाद का समय चुनें।</string>
+    <string name="dialog_ok">ठीक है</string>
+    <string name="dialog_cancel">रद्द करें</string>
+</resources>

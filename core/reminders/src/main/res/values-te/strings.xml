@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_name">రిమైండర్‌లు</string>
+    <string name="reminder_channel_description">మీ నోట్స్‌కు రిమైండర్‌లు, మీరు ఎంచుకున్న సమయానికి.</string>
+    <string name="reminder_title">రిమైండర్</string>
+    <string name="reminder_action_done">అయిపోయింది</string>
+    <string name="reminder_action_snooze">1 గంట తర్వాత గుర్తు చేయి</string>
+    <string name="occasion_channel_name">ప్రత్యేక రోజులు</string>
+    <string name="occasion_channel_description">పుట్టినరోజులు, పెళ్లిరోజులు, ఆ రోజు ఉదయం.</string>
+    <string name="birthday_notification_title">ఈరోజు పుట్టినరోజు</string>
+    <string name="birthday_notification_text">ఈరోజు %1$s పుట్టినరోజు</string>
+    <string name="anniversary_notification_title">ఈరోజు పెళ్లిరోజు</string>
+    <string name="anniversary_notification_text">ఈరోజు %1$s పెళ్లిరోజు</string>
+</resources>

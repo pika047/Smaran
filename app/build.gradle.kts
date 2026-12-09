@@ -13,6 +13,18 @@ android {
         versionName = "0.1.0"
     }
 
+    // A fixed debug key, so every CI debug build can update the app in place without
+    // wiping its data. Debug-only and deliberately public; release builds must use a
+    // separate private key that is never committed.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -37,6 +49,7 @@ dependencies {
     implementation(project(":feature:upcoming"))
     implementation(project(":feature:occasions"))
     implementation(project(":feature:notebook"))
+    implementation(project(":feature:settings"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

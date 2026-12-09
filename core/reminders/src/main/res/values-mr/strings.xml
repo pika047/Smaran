@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_name">आठवणी</string>
+    <string name="reminder_channel_description">तुमच्या नोंदींच्या आठवणी, तुम्ही निवडलेल्या वेळी.</string>
+    <string name="reminder_title">आठवण</string>
+    <string name="reminder_action_done">झाले</string>
+    <string name="reminder_action_snooze">1 तासाने पुन्हा आठवण करा</string>
+    <string name="occasion_channel_name">खास दिवस</string>
+    <string name="occasion_channel_description">वाढदिवस आणि लग्नाचे वाढदिवस, त्या दिवशी सकाळी.</string>
+    <string name="birthday_notification_title">आज वाढदिवस आहे</string>
+    <string name="birthday_notification_text">आज %1$s यांचा वाढदिवस आहे</string>
+    <string name="anniversary_notification_title">आज लग्नाचा वाढदिवस आहे</string>
+    <string name="anniversary_notification_text">आज %1$s यांचा लग्नाचा वाढदिवस आहे</string>
+</resources>

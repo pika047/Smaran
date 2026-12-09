@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upcoming_title">வரவிருப்பவை</string>
+    <string name="upcoming_subtitle">நாளை மற்றும் அதற்குப் பிறகான நினைவூட்டல்கள்</string>
+    <string name="upcoming_empty">இன்னும் எதுவும் திட்டமிடப்படவில்லை. பிந்தைய நாட்களுக்குச் சேர்த்த நினைவூட்டல்கள் இங்கே தோன்றும்.</string>
+    <string name="upcoming_add_note">நினைவூட்டலைச் சேர்</string>
+</resources>

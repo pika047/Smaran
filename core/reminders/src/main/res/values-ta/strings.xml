@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_name">நினைவூட்டல்கள்</string>
+    <string name="reminder_channel_description">உங்கள் குறிப்புகளுக்கான நினைவூட்டல்கள், நீங்கள் தேர்ந்தெடுத்த நேரத்தில்.</string>
+    <string name="reminder_title">நினைவூட்டல்</string>
+    <string name="reminder_action_done">முடிந்தது</string>
+    <string name="reminder_action_snooze">1 மணி நேரம் கழித்து நினைவூட்டு</string>
+    <string name="occasion_channel_name">சிறப்பு நாட்கள்</string>
+    <string name="occasion_channel_description">பிறந்தநாள் மற்றும் திருமண நாள், அந்த நாள் காலையில்.</string>
+    <string name="birthday_notification_title">இன்று பிறந்தநாள்</string>
+    <string name="birthday_notification_text">இன்று %1$s பிறந்தநாள்</string>
+    <string name="anniversary_notification_title">இன்று திருமண நாள்</string>
+    <string name="anniversary_notification_text">இன்று %1$s திருமண நாள்</string>
+</resources>

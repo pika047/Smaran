@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Smaran</string>
+    <string name="app_name" translatable="false">Smaran</string>
     <string name="menu_today">Today</string>
     <string name="menu_upcoming">Upcoming</string>
     <string name="menu_notebook">Notes</string>
     <string name="menu_occasions">Special days</string>
+    <!-- Translations keep the English word too, so someone who picked a language by mistake can find the way back. -->
+    <string name="menu_language">Language</string>
 </resources>

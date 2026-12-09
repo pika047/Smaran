@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_title">আজ</string>
+    <string name="today_add_note">রিমাইন্ডার যোগ করুন</string>
+    <string name="today_empty">আজকের জন্য কিছু নেই। যোগ করতে \"রিমাইন্ডার যোগ করুন\" চাপুন।</string>
+    <string name="today_notifications_off">Smaran-এর নোটিফিকেশন বন্ধ থাকায় রিমাইন্ডার দেখানো যাচ্ছে না।</string>
+    <string name="today_turn_on_notifications">নোটিফিকেশন চালু করুন</string>
+    <string name="today_exact_alarms_off">রিমাইন্ডার কয়েক মিনিট দেরিতে আসতে পারে।</string>
+    <string name="today_allow_on_time">সময়মতো রিমাইন্ডারের অনুমতি দিন</string>
+    <string name="today_birthday">আজ %1$s-এর জন্মদিন</string>
+    <string name="today_anniversary">আজ %1$s-এর বিবাহবার্ষিকী</string>
+</resources>

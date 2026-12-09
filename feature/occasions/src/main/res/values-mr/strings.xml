@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="occasions_title">खास दिवस</string>
+    <string name="occasions_subtitle">वाढदिवस आणि लग्नाचे वाढदिवस, सर्वात जवळचे आधी</string>
+    <string name="occasions_empty">इथे अजून काही नाही. वाढदिवस किंवा लग्नाचा वाढदिवस जोडण्यासाठी \"खास दिवस जोडा\" दाबा.</string>
+    <string name="occasions_add">खास दिवस जोडा</string>
+    <string name="occasions_today">आज</string>
+    <string name="occasions_tomorrow">उद्या</string>
+    <plurals name="occasions_in_days">
+        <item quantity="one">%1$d दिवसात</item>
+        <item quantity="other">%1$d दिवसांत</item>
+    </plurals>
+    <string name="occasions_date_line">%1$s, %2$s</string>
+    <string name="occasion_title_birthday">%1$s यांचा वाढदिवस</string>
+    <string name="occasion_title_anniversary">%1$s यांचा लग्नाचा वाढदिवस</string>
+    <string name="occasions_not_in_calendar">फक्त Smaran मध्ये, फोनच्या कॅलेंडरमध्ये नाही</string>
+    <string name="occasions_delete">हटवा</string>
+    <string name="occasions_delete_title">%1$s हटवायचा?</string>
+    <string name="occasions_delete_text">तो फोनच्या कॅलेंडरमधूनही काढला जाईल.</string>
+    <string name="occasions_delete_confirm">हटवा</string>
+    <string name="occasions_delete_keep">राहू द्या</string>
+    <string name="add_occasion_title">खास दिवस जोडा</string>
+    <string name="add_occasion_kind_question">हे काय आहे?</string>
+    <string name="add_occasion_kind_birthday">वाढदिवस</string>
+    <string name="add_occasion_kind_anniversary">लग्नाचा वाढदिवस</string>
+    <string name="add_occasion_name_birthday">कोणाचा वाढदिवस?</string>
+    <string name="add_occasion_name_anniversary">कोणाचा लग्नाचा वाढदिवस? उदा. रवी आणि सीता</string>
+    <string name="add_occasion_pick_date">दिवस निवडा</string>
+    <string name="add_occasion_date_chosen">तारीख: %1$s</string>
+    <string name="add_occasion_save">जतन करा</string>
+    <string name="add_occasion_cancel">रद्द करा</string>
+    <string name="add_occasion_ok">ठीक आहे</string>
+    <string name="add_occasion_error_name">कृपया नाव लिहा.</string>
+    <string name="add_occasion_error_name_long">कृपया नाव %1$d अक्षरांपेक्षा कमी ठेवा.</string>
+    <string name="add_occasion_error_date">कृपया तारीख निवडा.</string>
+    <string name="month_day_pick_month">कोणता महिना?</string>
+    <string name="month_day_pick_day">%1$s मधील कोणती तारीख?</string>
+    <string name="month_day_back">महिन्यांकडे परत</string>
+</resources>

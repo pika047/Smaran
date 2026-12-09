@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_title">నోట్స్</string>
+    <string name="notebook_subtitle">రిమైండర్ లేకుండా దాచుకోవాల్సినవి</string>
+    <string name="notebook_empty">ఇంకా నోట్స్ ఏమీ లేవు. రాయడానికి \"కొత్త నోట్\" నొక్కండి.</string>
+    <string name="notebook_new">కొత్త నోట్</string>
+    <string name="notebook_changed_on">చివరి మార్పు %1$s</string>
+    <string name="notebook_edit_new_title">కొత్త నోట్</string>
+    <string name="notebook_edit_title">నోట్</string>
+    <string name="notebook_edit_field_label">మీ నోట్ రాయండి</string>
+    <string name="notebook_edit_save">సేవ్ చేయి</string>
+    <string name="notebook_edit_cancel">రద్దు చేయి</string>
+    <string name="notebook_edit_delete">నోట్ తొలగించు</string>
+    <string name="notebook_edit_error_empty">ముందుగా ఏదైనా రాయండి.</string>
+    <string name="notebook_edit_error_too_long">ఈ నోట్ చాలా పెద్దగా ఉంది. దయచేసి %1$d అక్షరాల లోపు ఉంచండి.</string>
+    <string name="notebook_delete_title">ఈ నోట్ తొలగించాలా?</string>
+    <string name="notebook_delete_text">దీన్ని తిరిగి తీసుకురాలేరు.</string>
+    <string name="notebook_delete_confirm">తొలగించు</string>
+    <string name="notebook_delete_keep">ఉంచు</string>
+</resources>

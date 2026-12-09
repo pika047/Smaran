@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_note_title">కొత్త రిమైండర్</string>
+    <string name="add_note_field_label">దేని గురించి గుర్తు చేయాలి?</string>
+    <string name="add_note_next">తర్వాత</string>
+    <string name="add_note_back">వెనక్కి</string>
+    <string name="add_note_cancel">రద్దు చేయి</string>
+    <string name="add_note_error_empty">ముందుగా ఏదైనా రాయండి.</string>
+    <string name="add_note_error_too_long">ఈ రిమైండర్ చాలా పెద్దగా ఉంది. దయచేసి %1$d అక్షరాల లోపు ఉంచండి.</string>
+    <string name="add_note_when_title">ఎప్పుడు గుర్తు చేయాలి?</string>
+    <string name="add_note_today">ఈరోజు</string>
+    <string name="add_note_tomorrow">రేపు</string>
+    <string name="add_note_pick_date">తేదీ ఎంచుకోండి</string>
+    <string name="add_note_time_title">%1$s ఏ సమయానికి?</string>
+    <string name="add_note_morning">ఉదయం, %1$s</string>
+    <string name="add_note_afternoon">మధ్యాహ్నం, %1$s</string>
+    <string name="add_note_evening">సాయంత్రం, %1$s</string>
+    <string name="add_note_pick_time">సమయం ఎంచుకోండి</string>
+    <string name="add_note_error_past">ఆ సమయం దాటిపోయింది. దయచేసి తర్వాతి సమయం ఎంచుకోండి.</string>
+    <string name="dialog_ok">సరే</string>
+    <string name="dialog_cancel">రద్దు చేయి</string>
+</resources>

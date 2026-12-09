@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_menu">மெனு</string>
+    <string name="ui_mark_done">முடிந்தது</string>
+    <string name="ui_undo_done">திரும்பப் பெறு</string>
+    <string name="ui_remind_at">நினைவூட்டல்: %1$s</string>
+    <string name="ui_note_done_state">முடிந்தது</string>
+    <string name="ui_time_title">நேரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="ui_ok">சரி</string>
+    <string name="ui_cancel">ரத்துசெய்</string>
+</resources>

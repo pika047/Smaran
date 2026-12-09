@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_note_title">নতুন রিমাইন্ডার</string>
+    <string name="add_note_field_label">কী মনে করিয়ে দেব?</string>
+    <string name="add_note_next">পরবর্তী</string>
+    <string name="add_note_back">পেছনে</string>
+    <string name="add_note_cancel">বাতিল</string>
+    <string name="add_note_error_empty">অনুগ্রহ করে আগে কিছু লিখুন।</string>
+    <string name="add_note_error_too_long">রিমাইন্ডারটি খুব বড়। অনুগ্রহ করে %1$d অক্ষরের কম রাখুন।</string>
+    <string name="add_note_when_title">কখন মনে করিয়ে দেব?</string>
+    <string name="add_note_today">আজ</string>
+    <string name="add_note_tomorrow">আগামীকাল</string>
+    <string name="add_note_pick_date">তারিখ বেছে নিন</string>
+    <string name="add_note_time_title">%1$s, কটার সময়?</string>
+    <string name="add_note_morning">সকাল, %1$s</string>
+    <string name="add_note_afternoon">দুপুর, %1$s</string>
+    <string name="add_note_evening">সন্ধ্যা, %1$s</string>
+    <string name="add_note_pick_time">সময় বেছে নিন</string>
+    <string name="add_note_error_past">এই সময় পেরিয়ে গেছে। অনুগ্রহ করে পরের কোনো সময় বেছে নিন।</string>
+    <string name="dialog_ok">ঠিক আছে</string>
+    <string name="dialog_cancel">বাতিল</string>
+</resources>

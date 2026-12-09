@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upcoming_title">आने वाले</string>
+    <string name="upcoming_subtitle">कल और उसके बाद के रिमाइंडर</string>
+    <string name="upcoming_empty">अभी कुछ तय नहीं है। बाद के दिनों के लिए जोड़े गए रिमाइंडर यहाँ दिखेंगे।</string>
+    <string name="upcoming_add_note">रिमाइंडर जोड़ें</string>
+</resources>

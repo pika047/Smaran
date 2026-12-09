@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_note_title">புதிய நினைவூட்டல்</string>
+    <string name="add_note_field_label">எதைப் பற்றி நினைவூட்ட வேண்டும்?</string>
+    <string name="add_note_next">அடுத்து</string>
+    <string name="add_note_back">பின்செல்</string>
+    <string name="add_note_cancel">ரத்துசெய்</string>
+    <string name="add_note_error_empty">முதலில் ஏதாவது எழுதுங்கள்.</string>
+    <string name="add_note_error_too_long">இந்த நினைவூட்டல் மிக நீளமாக உள்ளது. %1$d எழுத்துகளுக்குள் வைக்கவும்.</string>
+    <string name="add_note_when_title">எப்போது நினைவூட்ட வேண்டும்?</string>
+    <string name="add_note_today">இன்று</string>
+    <string name="add_note_tomorrow">நாளை</string>
+    <string name="add_note_pick_date">தேதியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="add_note_time_title">%1$s அன்று எந்த நேரத்தில்?</string>
+    <string name="add_note_morning">காலை, %1$s</string>
+    <string name="add_note_afternoon">மதியம், %1$s</string>
+    <string name="add_note_evening">மாலை, %1$s</string>
+    <string name="add_note_pick_time">நேரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="add_note_error_past">அந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="dialog_ok">சரி</string>
+    <string name="dialog_cancel">ரத்துசெய்</string>
+</resources>

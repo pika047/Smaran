@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_title">नोट्स</string>
+    <string name="notebook_subtitle">सँभालकर रखने वाली बातें, बिना रिमाइंडर के</string>
+    <string name="notebook_empty">अभी कोई नोट नहीं है। लिखने के लिए \"नया नोट\" दबाएँ।</string>
+    <string name="notebook_new">नया नोट</string>
+    <string name="notebook_changed_on">आख़िरी बदलाव %1$s</string>
+    <string name="notebook_edit_new_title">नया नोट</string>
+    <string name="notebook_edit_title">नोट</string>
+    <string name="notebook_edit_field_label">अपना नोट लिखें</string>
+    <string name="notebook_edit_save">सेव करें</string>
+    <string name="notebook_edit_cancel">रद्द करें</string>
+    <string name="notebook_edit_delete">नोट मिटाएँ</string>
+    <string name="notebook_edit_error_empty">कृपया पहले कुछ लिखें।</string>
+    <string name="notebook_edit_error_too_long">यह नोट बहुत लंबा है। कृपया इसे %1$d अक्षरों से कम रखें।</string>
+    <string name="notebook_delete_title">यह नोट मिटाएँ?</string>
+    <string name="notebook_delete_text">इसे वापस नहीं लाया जा सकेगा।</string>
+    <string name="notebook_delete_confirm">मिटाएँ</string>
+    <string name="notebook_delete_keep">रहने दें</string>
+</resources>
