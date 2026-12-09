@@ -8,8 +8,12 @@ import com.smaran.core.data.db.NoteDao
 import com.smaran.core.data.db.NotebookDao
 import com.smaran.core.data.db.SmaranDatabase
 import com.smaran.core.data.repository.OfflineOccasionRepository
+import com.smaran.core.data.repository.RoomBackupData
 import com.smaran.core.data.repository.OfflineNoteRepository
 import com.smaran.core.data.repository.OfflineNotebookRepository
+import com.smaran.core.domain.backup.AccountProtectedSealer
+import com.smaran.core.domain.backup.BackupLocks
+import com.smaran.core.domain.backup.LocalBackupData
 import com.smaran.core.domain.notebook.NotebookReader
 import com.smaran.core.domain.notebook.NotebookWriter
 import com.smaran.core.domain.occasion.OccasionReader
@@ -35,6 +39,7 @@ internal abstract class DataModule {
     @Binds abstract fun bindNotebookWriter(impl: OfflineNotebookRepository): NotebookWriter
     @Binds abstract fun bindOccasionReader(impl: OfflineOccasionRepository): OccasionReader
     @Binds abstract fun bindOccasionWriter(impl: OfflineOccasionRepository): OccasionWriter
+    @Binds abstract fun bindLocalBackupData(impl: RoomBackupData): LocalBackupData
 
     companion object {
         private const val DATABASE_NAME = "smaran.db"
@@ -52,6 +57,10 @@ internal abstract class DataModule {
                 .addMigrations(*ALL_MIGRATIONS)
                 .build()
         }
+
+        /** Backups rely on the person's Google account for protection, so nobody can lose them to a forgotten PIN. */
+        @Provides
+        fun provideBackupLocks(): BackupLocks = BackupLocks(current = AccountProtectedSealer())
 
         @Provides
         fun provideNoteDao(database: SmaranDatabase): NoteDao = database.noteDao()

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">ব্যাকআপ</string>
+    <string name="backup_subtitle">সবকিছুর একটি কপি আপনার Google অ্যাকাউন্টে রাখুন, যাতে নতুন ফোনে আবার পাওয়া যায়।</string>
+    <string name="backup_privacy">কপিটি আপনার Google Drive-এর একটি লুকোনো অংশে যায়, যা শুধু Smaran খুলতে পারে। নিচের বোতাম না চাপলে কিছুই পাঠানো হয় না।</string>
+    <string name="backup_checking">দেখা হচ্ছে…</string>
+    <string name="backup_not_connected">এখনও কোনো Google অ্যাকাউন্ট বেছে নেওয়া হয়নি। নিচের বোতাম চেপে আপনার অ্যাকাউন্ট বেছে নিন।</string>
+    <string name="backup_account">Google অ্যাকাউন্ট: %1$s</string>
+    <string name="backup_account_unknown">Google অ্যাকাউন্ট যুক্ত হয়েছে</string>
+    <string name="backup_last">শেষ ব্যাকআপ: %1$s</string>
+    <string name="backup_none_yet">এখনও কোনো ব্যাকআপ নেই।</string>
+    <string name="backup_now">Google Drive-এ ব্যাকআপ নিন</string>
+    <string name="backup_restore">Google Drive থেকে ফিরিয়ে আনুন</string>
+    <string name="backup_working_backup">ব্যাকআপ নেওয়া হচ্ছে…</string>
+    <string name="backup_working_restore">আপনার নোট ফিরিয়ে আনা হচ্ছে…</string>
+    <string name="backup_done">ব্যাকআপ হয়ে গেছে। %1$dটি রিমাইন্ডার, %2$dটি নোট ও %3$dটি বিশেষ দিন Google Drive-এ নিরাপদে আছে।</string>
+    <string name="backup_restored">হয়ে গেছে। %1$dটি রিমাইন্ডার, %2$dটি নোট ও %3$dটি বিশেষ দিন এই ফোনে ফিরে এসেছে।</string>
+    <string name="backup_nothing_to_back_up">এই ফোনে এখনও ব্যাকআপ নেওয়ার মতো কিছু নেই।</string>
+    <string name="backup_no_backup_found">এই Google অ্যাকাউন্টে কোনো ব্যাকআপ পাওয়া যায়নি।</string>
+    <string name="backup_error_no_internet">Google Drive-এ পৌঁছানো গেল না। অনুগ্রহ করে ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
+    <string name="backup_error_storage_full">আপনার Google Drive ভর্তি, তাই ব্যাকআপ সেভ করা যায়নি।</string>
+    <string name="backup_error_declined">Google Drive ব্যবহারের জন্য Smaran-এর অনুমতি দরকার। অ্যাকাউন্ট বেছে নিতে আবার বোতামটি চাপুন।</string>
+    <string name="backup_error_unavailable">এই ফোনে Google পরিষেবা নেই, তাই ব্যাকআপ ব্যবহার করা যাবে না।</string>
+    <string name="backup_error_newer_app">এই ব্যাকআপটি Smaran-এর নতুন সংস্করণে তৈরি। অনুগ্রহ করে অ্যাপটি আপডেট করে আবার চেষ্টা করুন।</string>
+    <string name="backup_error_unreadable">ব্যাকআপটি পড়া যায়নি। এই ফোনে আপনার নোট বদলানো হয়নি।</string>
+    <string name="backup_error_unknown">কিছু একটা ভুল হয়েছে। অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="backup_confirm_title">এই ফোনের নোট বদলে দেবেন?</string>
+    <string name="backup_confirm_text">এই ফোনের সবকিছু %1$s-এর ব্যাকআপ দিয়ে বদলে দেওয়া হবে।</string>
+    <string name="backup_confirm_yes">বদলে দিন</string>
+    <string name="backup_confirm_no">এই ফোনের নোট রাখুন</string>
+</resources>

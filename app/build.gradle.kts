@@ -13,9 +13,10 @@ android {
         versionName = "0.1.0"
     }
 
-    // A fixed debug key, so every CI debug build can update the app in place without
-    // wiping its data. Debug-only and deliberately public; release builds must use a
-    // separate private key that is never committed.
+    // One shared debug key in the repo, instead of a new random one on every CI run, so
+    // test APKs install over each other without wiping data, and match the Android OAuth
+    // client in Google Cloud (SHA-1 34:B6:F4:26:83:C3:5B:DD:7D:54:C3:D8:D2:81:24:87:10:60:C3:B1).
+    // It is a public test key: never use it for a release build.
     signingConfigs {
         getByName("debug") {
             storeFile = file("debug.keystore")
@@ -49,6 +50,7 @@ dependencies {
     implementation(project(":feature:upcoming"))
     implementation(project(":feature:occasions"))
     implementation(project(":feature:notebook"))
+    implementation(project(":feature:backup"))
     implementation(project(":feature:settings"))
 
     implementation(libs.androidx.core.ktx)

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">बैकअप</string>
+    <string name="backup_subtitle">सब कुछ की एक कॉपी अपने Google खाते में रखें, ताकि नए फ़ोन पर वापस मिल जाए।</string>
+    <string name="backup_privacy">कॉपी आपकी Google Drive के एक छिपे हिस्से में जाती है, जिसे सिर्फ़ Smaran खोल सकता है। नीचे बटन दबाए बिना कुछ नहीं भेजा जाता।</string>
+    <string name="backup_checking">जाँच हो रही है…</string>
+    <string name="backup_not_connected">अभी कोई Google खाता नहीं चुना गया है। नीचे बटन दबाएँ और अपना खाता चुनें।</string>
+    <string name="backup_account">Google खाता: %1$s</string>
+    <string name="backup_account_unknown">Google खाता जुड़ गया है</string>
+    <string name="backup_last">पिछला बैकअप: %1$s</string>
+    <string name="backup_none_yet">अभी कोई बैकअप नहीं है।</string>
+    <string name="backup_now">Google Drive पर बैकअप लें</string>
+    <string name="backup_restore">Google Drive से वापस लाएँ</string>
+    <string name="backup_working_backup">बैकअप हो रहा है…</string>
+    <string name="backup_working_restore">आपके नोट्स वापस लाए जा रहे हैं…</string>
+    <string name="backup_done">बैकअप हो गया। %1$d रिमाइंडर, %2$d नोट्स और %3$d खास दिन Google Drive में सुरक्षित हैं।</string>
+    <string name="backup_restored">हो गया। %1$d रिमाइंडर, %2$d नोट्स और %3$d खास दिन इस फ़ोन पर वापस आ गए हैं।</string>
+    <string name="backup_nothing_to_back_up">इस फ़ोन पर अभी बैकअप लेने के लिए कुछ नहीं है।</string>
+    <string name="backup_no_backup_found">इस Google खाते में कोई बैकअप नहीं मिला।</string>
+    <string name="backup_error_no_internet">Google Drive तक नहीं पहुँच सके। कृपया इंटरनेट जाँचें और फिर से कोशिश करें।</string>
+    <string name="backup_error_storage_full">आपकी Google Drive भर गई है, इसलिए बैकअप सेव नहीं हो सका।</string>
+    <string name="backup_error_declined">Smaran को Google Drive इस्तेमाल करने की अनुमति चाहिए। अपना खाता चुनने के लिए बटन फिर से दबाएँ।</string>
+    <string name="backup_error_unavailable">इस फ़ोन पर Google सेवाएँ उपलब्ध नहीं हैं, इसलिए बैकअप इस्तेमाल नहीं हो सकता।</string>
+    <string name="backup_error_newer_app">यह बैकअप Smaran के नए वर्शन से बना है। कृपया ऐप अपडेट करें, फिर कोशिश करें।</string>
+    <string name="backup_error_unreadable">बैकअप पढ़ा नहीं जा सका। इस फ़ोन के आपके नोट्स नहीं बदले गए हैं।</string>
+    <string name="backup_error_unknown">कुछ गड़बड़ हो गई। कृपया थोड़ी देर बाद फिर से कोशिश करें।</string>
+    <string name="backup_confirm_title">इस फ़ोन के नोट्स बदल दें?</string>
+    <string name="backup_confirm_text">इस फ़ोन का सब कुछ %1$s के बैकअप से बदल दिया जाएगा।</string>
+    <string name="backup_confirm_yes">बदल दें</string>
+    <string name="backup_confirm_no">इस फ़ोन के नोट्स रखें</string>
+</resources>

@@ -5,6 +5,7 @@
     <string name="menu_upcoming">Upcoming</string>
     <string name="menu_notebook">Notes</string>
     <string name="menu_occasions">Special days</string>
+    <string name="menu_backup">Backup</string>
     <!-- Translations keep the English word too, so someone who picked a language by mistake can find the way back. -->
     <string name="menu_language">Language</string>
 </resources>

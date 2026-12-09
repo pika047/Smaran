@@ -14,6 +14,15 @@ interface NotebookDao {
     @Query("SELECT * FROM notebook_notes WHERE id = :id")
     suspend fun getById(id: Long): NotebookNoteEntity?
 
+    @Query("SELECT * FROM notebook_notes")
+    suspend fun getAll(): List<NotebookNoteEntity>
+
+    @Insert
+    suspend fun insertAll(notes: List<NotebookNoteEntity>)
+
+    @Query("DELETE FROM notebook_notes")
+    suspend fun deleteAll()
+
     @Insert
     suspend fun insert(note: NotebookNoteEntity): Long
 

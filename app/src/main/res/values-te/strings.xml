@@ -4,5 +4,6 @@
     <string name="menu_upcoming">రాబోయేవి</string>
     <string name="menu_notebook">నోట్స్</string>
     <string name="menu_occasions">ప్రత్యేక రోజులు</string>
+    <string name="menu_backup">బ్యాకప్</string>
     <string name="menu_language">భాష · Language</string>
 </resources>

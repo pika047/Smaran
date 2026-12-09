@@ -35,15 +35,16 @@ jobs:
       - name: Build debug and release
         run: ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
 
-      - name: Check the app requests no internet permission
+      - name: Check the app asks for no unexpected permissions
         run: |
-          echo "Libraries that asked for INTERNET (stripped by app manifest):"
-          grep -h -B1 -A3 'android.permission.INTERNET' app/build/outputs/logs/manifest-merger-release-report.txt || true
           manifests=$(find app/build/intermediates -path '*release*' -name AndroidManifest.xml)
-          echo "$manifests"
           test -n "$manifests"
-          if grep -l 'android.permission.INTERNET' $manifests; then
-            echo "::error::The merged manifest contains the INTERNET permission. v1 must stay offline."
+          echo "Permissions in the release app:"
+          grep -ho 'android:name="android.permission[^"]*"\|android:name="com.google.android.gms.permission[^"]*"' $manifests | sort -u
+          # Internet is expected (Google Drive backup only). These must never appear.
+          forbidden='RECORD_AUDIO|CAMERA|LOCATION|READ_CONTACTS|GET_ACCOUNTS|READ_PHONE_STATE|READ_EXTERNAL_STORAGE|READ_MEDIA|AD_ID'
+          if grep -E "permission\.[A-Z_]*($forbidden)" $manifests; then
+            echo "::error::The merged manifest asks for a permission Smaran must not have."
             exit 1
           fi
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">బ్యాకప్</string>
+    <string name="backup_subtitle">అన్నింటి కాపీని మీ Google ఖాతాలో ఉంచండి, కొత్త ఫోన్‌లో మళ్లీ వస్తుంది.</string>
+    <string name="backup_privacy">కాపీ మీ Google Driveలోని దాచిన భాగానికి వెళ్తుంది, దాన్ని Smaran మాత్రమే తెరవగలదు. కింది బటన్ నొక్కకపోతే ఏదీ పంపబడదు.</string>
+    <string name="backup_checking">తనిఖీ చేస్తోంది…</string>
+    <string name="backup_not_connected">ఇంకా Google ఖాతా ఎంచుకోలేదు. కింది బటన్ నొక్కి మీ ఖాతాను ఎంచుకోండి.</string>
+    <string name="backup_account">Google ఖాతా: %1$s</string>
+    <string name="backup_account_unknown">Google ఖాతా కనెక్ట్ అయింది</string>
+    <string name="backup_last">చివరి బ్యాకప్: %1$s</string>
+    <string name="backup_none_yet">ఇంకా బ్యాకప్ లేదు.</string>
+    <string name="backup_now">Google Driveలో బ్యాకప్ చేయి</string>
+    <string name="backup_restore">Google Drive నుండి తిరిగి తీసుకురా</string>
+    <string name="backup_working_backup">బ్యాకప్ చేస్తోంది…</string>
+    <string name="backup_working_restore">మీ నోట్స్ తిరిగి తెస్తోంది…</string>
+    <string name="backup_done">బ్యాకప్ అయింది. %1$d రిమైండర్‌లు, %2$d నోట్స్, %3$d ప్రత్యేక రోజులు Google Driveలో సురక్షితంగా ఉన్నాయి.</string>
+    <string name="backup_restored">పూర్తయింది. %1$d రిమైండర్‌లు, %2$d నోట్స్, %3$d ప్రత్యేక రోజులు ఈ ఫోన్‌కి తిరిగి వచ్చాయి.</string>
+    <string name="backup_nothing_to_back_up">ఈ ఫోన్‌లో ఇంకా బ్యాకప్ చేయడానికి ఏమీ లేదు.</string>
+    <string name="backup_no_backup_found">ఈ Google ఖాతాలో బ్యాకప్ ఏదీ కనిపించలేదు.</string>
+    <string name="backup_error_no_internet">Google Driveను చేరుకోలేకపోయాం. దయచేసి ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="backup_error_storage_full">మీ Google Drive నిండిపోయింది, కాబట్టి బ్యాకప్ సేవ్ కాలేదు.</string>
+    <string name="backup_error_declined">Google Drive వాడటానికి Smaranకు మీ అనుమతి కావాలి. ఖాతాను ఎంచుకోవడానికి బటన్‌ను మళ్లీ నొక్కండి.</string>
+    <string name="backup_error_unavailable">ఈ ఫోన్‌లో Google సేవలు అందుబాటులో లేవు, కాబట్టి బ్యాకప్ వాడలేరు.</string>
+    <string name="backup_error_newer_app">ఈ బ్యాకప్ Smaran కొత్త వెర్షన్‌తో చేసినది. దయచేసి యాప్‌ను అప్‌డేట్ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="backup_error_unreadable">బ్యాకప్‌ను చదవలేకపోయాం. ఈ ఫోన్‌లోని మీ నోట్స్ మారలేదు.</string>
+    <string name="backup_error_unknown">ఏదో తప్పు జరిగింది. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="backup_confirm_title">ఈ ఫోన్‌లోని నోట్స్‌ను మార్చాలా?</string>
+    <string name="backup_confirm_text">ఈ ఫోన్‌లోని అన్నీ %1$s నాటి బ్యాకప్‌తో మార్చబడతాయి.</string>
+    <string name="backup_confirm_yes">మార్చు</string>
+    <string name="backup_confirm_no">ఈ ఫోన్ నోట్స్ ఉంచు</string>
+</resources>

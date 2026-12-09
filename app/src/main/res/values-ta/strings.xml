@@ -4,5 +4,6 @@
     <string name="menu_upcoming">வரவிருப்பவை</string>
     <string name="menu_notebook">குறிப்புகள்</string>
     <string name="menu_occasions">சிறப்பு நாட்கள்</string>
+    <string name="menu_backup">காப்புப்பிரதி</string>
     <string name="menu_language">மொழி · Language</string>
 </resources>

@@ -4,5 +4,6 @@
     <string name="menu_upcoming">আসন্ন</string>
     <string name="menu_notebook">নোট</string>
     <string name="menu_occasions">বিশেষ দিন</string>
+    <string name="menu_backup">ব্যাকআপ</string>
     <string name="menu_language">ভাষা · Language</string>
 </resources>
