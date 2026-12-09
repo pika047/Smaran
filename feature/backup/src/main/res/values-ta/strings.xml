@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">காப்புப்பிரதி</string>
+    <string name="backup_subtitle">எல்லாவற்றின் நகலையும் உங்கள் Google கணக்கில் வைத்திருங்கள், புதிய ஃபோனில் திரும்பக் கிடைக்கும்.</string>
+    <string name="backup_privacy">நகல் உங்கள் Google Drive-இன் மறைவான பகுதிக்குச் செல்கிறது, அதை Smaran மட்டுமே திறக்க முடியும். கீழே உள்ள பொத்தானைத் தட்டாமல் எதுவும் அனுப்பப்படாது.</string>
+    <string name="backup_checking">சரிபார்க்கிறது…</string>
+    <string name="backup_not_connected">இன்னும் Google கணக்கு தேர்ந்தெடுக்கப்படவில்லை. கீழே உள்ள பொத்தானைத் தட்டி உங்கள் கணக்கைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="backup_account">Google கணக்கு: %1$s</string>
+    <string name="backup_account_unknown">Google கணக்கு இணைக்கப்பட்டது</string>
+    <string name="backup_last">கடைசி காப்புப்பிரதி: %1$s</string>
+    <string name="backup_none_yet">இன்னும் காப்புப்பிரதி இல்லை.</string>
+    <string name="backup_now">Google Drive-இல் காப்புப்பிரதி எடு</string>
+    <string name="backup_restore">Google Drive-இலிருந்து மீட்டெடு</string>
+    <string name="backup_working_backup">காப்புப்பிரதி எடுக்கிறது…</string>
+    <string name="backup_working_restore">உங்கள் குறிப்புகளை மீட்டெடுக்கிறது…</string>
+    <string name="backup_done">காப்புப்பிரதி முடிந்தது. %1$d நினைவூட்டல்கள், %2$d குறிப்புகள், %3$d சிறப்பு நாட்கள் Google Drive-இல் பாதுகாப்பாக உள்ளன.</string>
+    <string name="backup_restored">முடிந்தது. %1$d நினைவூட்டல்கள், %2$d குறிப்புகள், %3$d சிறப்பு நாட்கள் இந்த ஃபோனுக்குத் திரும்ப வந்துவிட்டன.</string>
+    <string name="backup_nothing_to_back_up">இந்த ஃபோனில் காப்புப்பிரதி எடுக்க இன்னும் எதுவும் இல்லை.</string>
+    <string name="backup_no_backup_found">இந்த Google கணக்கில் காப்புப்பிரதி எதுவும் இல்லை.</string>
+    <string name="backup_error_no_internet">Google Drive-ஐ அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="backup_error_storage_full">உங்கள் Google Drive நிரம்பியுள்ளதால் காப்புப்பிரதியைச் சேமிக்க முடியவில்லை.</string>
+    <string name="backup_error_declined">Google Drive-ஐப் பயன்படுத்த Smaran-க்கு உங்கள் அனுமதி தேவை. கணக்கைத் தேர்ந்தெடுக்க பொத்தானை மீண்டும் தட்டவும்.</string>
+    <string name="backup_error_unavailable">இந்த ஃபோனில் Google சேவைகள் இல்லை, எனவே காப்புப்பிரதியைப் பயன்படுத்த முடியாது.</string>
+    <string name="backup_error_newer_app">இந்தக் காப்புப்பிரதி Smaran-இன் புதிய பதிப்பில் உருவானது. ஆப்ஸைப் புதுப்பித்து மீண்டும் முயலவும்.</string>
+    <string name="backup_error_unreadable">காப்புப்பிரதியைப் படிக்க முடியவில்லை. இந்த ஃபோனில் உள்ள உங்கள் குறிப்புகள் மாற்றப்படவில்லை.</string>
+    <string name="backup_error_unknown">ஏதோ தவறு நடந்தது. சிறிது நேரம் கழித்து மீண்டும் முயலவும்.</string>
+    <string name="backup_confirm_title">இந்த ஃபோனில் உள்ள குறிப்புகளை மாற்றவா?</string>
+    <string name="backup_confirm_text">இந்த ஃபோனில் உள்ள அனைத்தும் %1$s காப்புப்பிரதியால் மாற்றப்படும்.</string>
+    <string name="backup_confirm_yes">மாற்று</string>
+    <string name="backup_confirm_no">இந்த ஃபோனின் குறிப்புகளை வைத்திரு</string>
+</resources>

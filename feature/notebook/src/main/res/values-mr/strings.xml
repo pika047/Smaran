@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_title">नोंदी</string>
+    <string name="notebook_subtitle">जपून ठेवायच्या गोष्टी, आठवणीशिवाय</string>
+    <string name="notebook_empty">अजून एकही नोंद नाही. लिहिण्यासाठी \"नवी नोंद\" दाबा.</string>
+    <string name="notebook_new">नवी नोंद</string>
+    <string name="notebook_changed_on">शेवटचा बदल %1$s</string>
+    <string name="notebook_edit_new_title">नवी नोंद</string>
+    <string name="notebook_edit_title">नोंद</string>
+    <string name="notebook_edit_field_label">तुमची नोंद लिहा</string>
+    <string name="notebook_edit_save">जतन करा</string>
+    <string name="notebook_edit_cancel">रद्द करा</string>
+    <string name="notebook_edit_delete">नोंद हटवा</string>
+    <string name="notebook_edit_error_empty">कृपया आधी काहीतरी लिहा.</string>
+    <string name="notebook_edit_error_too_long">ही नोंद खूप मोठी आहे. कृपया ती %1$d अक्षरांपेक्षा कमी ठेवा.</string>
+    <string name="notebook_delete_title">ही नोंद हटवायची?</string>
+    <string name="notebook_delete_text">ती परत आणता येणार नाही.</string>
+    <string name="notebook_delete_confirm">हटवा</string>
+    <string name="notebook_delete_keep">राहू द्या</string>
+</resources>

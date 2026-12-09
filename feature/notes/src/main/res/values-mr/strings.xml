@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_note_title">नवी आठवण</string>
+    <string name="add_note_field_label">मी तुम्हाला कशाची आठवण करून देऊ?</string>
+    <string name="add_note_next">पुढे</string>
+    <string name="add_note_back">मागे</string>
+    <string name="add_note_cancel">रद्द करा</string>
+    <string name="add_note_error_empty">कृपया आधी काहीतरी लिहा.</string>
+    <string name="add_note_error_too_long">ही आठवण खूप मोठी आहे. कृपया ती %1$d अक्षरांपेक्षा कमी ठेवा.</string>
+    <string name="add_note_when_title">मी तुम्हाला कधी आठवण करून देऊ?</string>
+    <string name="add_note_today">आज</string>
+    <string name="add_note_tomorrow">उद्या</string>
+    <string name="add_note_pick_date">तारीख निवडा</string>
+    <string name="add_note_time_title">%1$s रोजी किती वाजता?</string>
+    <string name="add_note_morning">सकाळी, %1$s</string>
+    <string name="add_note_afternoon">दुपारी, %1$s</string>
+    <string name="add_note_evening">संध्याकाळी, %1$s</string>
+    <string name="add_note_pick_time">वेळ निवडा</string>
+    <string name="add_note_error_past">ही वेळ आधीच निघून गेली आहे. कृपया नंतरची वेळ निवडा.</string>
+    <string name="dialog_ok">ठीक आहे</string>
+    <string name="dialog_cancel">रद्द करा</string>
+</resources>

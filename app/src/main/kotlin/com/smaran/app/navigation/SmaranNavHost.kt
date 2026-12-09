@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
@@ -43,6 +44,8 @@ import com.smaran.feature.notebook.notebookEditScreen
 import com.smaran.feature.notebook.notebookScreen
 import com.smaran.feature.notes.ADD_NOTE_ROUTE
 import com.smaran.feature.notes.addNoteScreen
+import com.smaran.feature.settings.LANGUAGE_ROUTE
+import com.smaran.feature.settings.languageScreen
 import com.smaran.feature.today.TODAY_ROUTE
 import com.smaran.feature.today.todayScreen
 import com.smaran.feature.upcoming.UPCOMING_ROUTE
@@ -56,6 +59,7 @@ private enum class MenuDestination(val route: String, val label: Int, val icon: 
     Notebook(NOTEBOOK_ROUTE, R.string.menu_notebook, Icons.Filled.Create),
     Occasions(OCCASIONS_ROUTE, R.string.menu_occasions, Icons.Filled.Star),
     Backup(BACKUP_ROUTE, R.string.menu_backup, Icons.Filled.Refresh),
+    Language(LANGUAGE_ROUTE, R.string.menu_language, Icons.Filled.Settings),
 }
 
 /**
@@ -107,6 +111,7 @@ fun SmaranNavHost() {
             notebookScreen(onOpenMenu = openMenu, onOpenNote = { id -> navController.navigate(notebookEditRoute(id)) })
             notebookEditScreen(onFinished = { navController.popBackStack() })
             backupScreen(onOpenMenu = openMenu)
+            languageScreen(onOpenMenu = openMenu)
         }
     }
 }

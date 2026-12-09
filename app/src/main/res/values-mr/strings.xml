@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_today">आज</string>
+    <string name="menu_upcoming">पुढील</string>
+    <string name="menu_notebook">नोंदी</string>
+    <string name="menu_occasions">खास दिवस</string>
+    <string name="menu_backup">बॅकअप</string>
+    <string name="menu_language">भाषा · Language</string>
+</resources>

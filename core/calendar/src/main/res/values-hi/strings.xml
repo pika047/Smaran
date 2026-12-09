@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_birthday_title">%1$s का जन्मदिन</string>
+    <string name="calendar_anniversary_title">%1$s की सालगिरह</string>
+</resources>

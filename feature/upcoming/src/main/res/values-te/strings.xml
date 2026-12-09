@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upcoming_title">రాబోయేవి</string>
+    <string name="upcoming_subtitle">రేపటి నుండి రిమైండర్‌లు</string>
+    <string name="upcoming_empty">ఇంకా ఏమీ ప్లాన్ చేయలేదు. తర్వాతి రోజులకు జోడించిన రిమైండర్‌లు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="upcoming_add_note">రిమైండర్ జోడించు</string>
+</resources>

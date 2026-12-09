@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="occasions_title">বিশেষ দিন</string>
+    <string name="occasions_subtitle">জন্মদিন ও বিবাহবার্ষিকী, সবচেয়ে কাছেরটি আগে</string>
+    <string name="occasions_empty">এখানে এখনও কিছু নেই। জন্মদিন বা বিবাহবার্ষিকী যোগ করতে \"বিশেষ দিন যোগ করুন\" চাপুন।</string>
+    <string name="occasions_add">বিশেষ দিন যোগ করুন</string>
+    <string name="occasions_today">আজ</string>
+    <string name="occasions_tomorrow">আগামীকাল</string>
+    <plurals name="occasions_in_days">
+        <item quantity="one">%1$d দিন পরে</item>
+        <item quantity="other">%1$d দিন পরে</item>
+    </plurals>
+    <string name="occasions_date_line">%1$s, %2$s</string>
+    <string name="occasion_title_birthday">%1$s-এর জন্মদিন</string>
+    <string name="occasion_title_anniversary">%1$s-এর বিবাহবার্ষিকী</string>
+    <string name="occasions_not_in_calendar">শুধু Smaran-এ, ফোনের ক্যালেন্ডারে নেই</string>
+    <string name="occasions_delete">মুছুন</string>
+    <string name="occasions_delete_title">%1$s মুছবেন?</string>
+    <string name="occasions_delete_text">এটি ফোনের ক্যালেন্ডার থেকেও সরানো হবে।</string>
+    <string name="occasions_delete_confirm">মুছুন</string>
+    <string name="occasions_delete_keep">থাক</string>
+    <string name="add_occasion_title">বিশেষ দিন যোগ করুন</string>
+    <string name="add_occasion_kind_question">এটি কী?</string>
+    <string name="add_occasion_kind_birthday">জন্মদিন</string>
+    <string name="add_occasion_kind_anniversary">বিবাহবার্ষিকী</string>
+    <string name="add_occasion_name_birthday">কার জন্মদিন?</string>
+    <string name="add_occasion_name_anniversary">কার বিবাহবার্ষিকী? যেমন, রবি ও সীতা</string>
+    <string name="add_occasion_pick_date">দিন বেছে নিন</string>
+    <string name="add_occasion_date_chosen">তারিখ: %1$s</string>
+    <string name="add_occasion_save">সেভ করুন</string>
+    <string name="add_occasion_cancel">বাতিল</string>
+    <string name="add_occasion_ok">ঠিক আছে</string>
+    <string name="add_occasion_error_name">অনুগ্রহ করে একটি নাম লিখুন।</string>
+    <string name="add_occasion_error_name_long">অনুগ্রহ করে নামটি %1$d অক্ষরের কম রাখুন।</string>
+    <string name="add_occasion_error_date">অনুগ্রহ করে তারিখ বেছে নিন।</string>
+    <string name="month_day_pick_month">কোন মাস?</string>
+    <string name="month_day_pick_day">%1$s-এর কোন তারিখ?</string>
+    <string name="month_day_back">মাসের তালিকায় ফিরুন</string>
+</resources>

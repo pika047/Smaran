@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_menu">मेनू</string>
+    <string name="ui_mark_done">झाले</string>
+    <string name="ui_undo_done">परत घ्या</string>
+    <string name="ui_remind_at">आठवण: %1$s</string>
+    <string name="ui_note_done_state">पूर्ण झाले</string>
+    <string name="ui_time_title">वेळ निवडा</string>
+    <string name="ui_ok">ठीक आहे</string>
+    <string name="ui_cancel">रद्द करा</string>
+</resources>

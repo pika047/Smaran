@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_title">ఈరోజు</string>
+    <string name="today_add_note">రిమైండర్ జోడించు</string>
+    <string name="today_empty">ఈరోజుకు ఏమీ లేదు. జోడించడానికి \"రిమైండర్ జోడించు\" నొక్కండి.</string>
+    <string name="today_notifications_off">Smaranకు నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నందున రిమైండర్‌లు కనిపించవు.</string>
+    <string name="today_turn_on_notifications">నోటిఫికేషన్‌లు ఆన్ చేయండి</string>
+    <string name="today_exact_alarms_off">రిమైండర్‌లు కొన్ని నిమిషాలు ఆలస్యంగా రావచ్చు.</string>
+    <string name="today_allow_on_time">సమయానికి రిమైండర్‌లకు అనుమతి ఇవ్వండి</string>
+    <string name="today_birthday">ఈరోజు %1$s పుట్టినరోజు</string>
+    <string name="today_anniversary">ఈరోజు %1$s పెళ్లిరోజు</string>
+</resources>

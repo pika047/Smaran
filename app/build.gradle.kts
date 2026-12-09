@@ -13,10 +13,11 @@ android {
         versionName = "0.1.0"
     }
 
+    // One shared debug key in the repo, instead of a new random one on every CI run, so
+    // test APKs install over each other without wiping data, and match the Android OAuth
+    // client in Google Cloud (SHA-1 34:B6:F4:26:83:C3:5B:DD:7D:54:C3:D8:D2:81:24:87:10:60:C3:B1).
+    // It is a public test key: never use it for a release build.
     signingConfigs {
-        // One shared debug key in the repo, instead of a new random one on every CI run, so
-        // test APKs install over each other and match the Android OAuth client in Google Cloud.
-        // It is a public test key: never use it for a release build.
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
@@ -50,6 +51,7 @@ dependencies {
     implementation(project(":feature:occasions"))
     implementation(project(":feature:notebook"))
     implementation(project(":feature:backup"))
+    implementation(project(":feature:settings"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

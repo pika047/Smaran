@@ -47,7 +47,7 @@ Backup needs a Google Cloud project once, before it works on a real phone:
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable the **Google Drive API**.
 2. Set up the OAuth consent screen (Google Auth Platform): app name Smaran, audience External, and add the scope `https://www.googleapis.com/auth/drive.appdata`. While the app is in Testing, add the Google accounts that will test it as test users.
 3. Create an OAuth client of type **Android** with package name `com.smaran.app` and the SHA-1 of the signing key. For test builds, that is the shared `app/debug.keystore`:
-   `F9:12:7E:73:A5:EC:BE:4F:28:D7:E2:5C:A7:ED:71:78:33:09:87:7E`.
+   `34:B6:F4:26:83:C3:5B:DD:7D:54:C3:D8:D2:81:24:87:10:60:C3:B1`.
    Add another Android client for the release key (and Play App Signing key) when there is one.
 
 No client id goes into the code: Google matches the app by package name and signature.

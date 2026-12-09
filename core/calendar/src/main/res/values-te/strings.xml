@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_birthday_title">%1$s పుట్టినరోజు</string>
+    <string name="calendar_anniversary_title">%1$s పెళ్లిరోజు</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="occasions_title">சிறப்பு நாட்கள்</string>
+    <string name="occasions_subtitle">பிறந்தநாள் மற்றும் திருமண நாள், அருகில் உள்ளவை முதலில்</string>
+    <string name="occasions_empty">இங்கே இன்னும் எதுவும் இல்லை. பிறந்தநாள் அல்லது திருமண நாளைச் சேர்க்க \"சிறப்பு நாளைச் சேர்\" என்பதைத் தட்டவும்.</string>
+    <string name="occasions_add">சிறப்பு நாளைச் சேர்</string>
+    <string name="occasions_today">இன்று</string>
+    <string name="occasions_tomorrow">நாளை</string>
+    <plurals name="occasions_in_days">
+        <item quantity="one">%1$d நாளில்</item>
+        <item quantity="other">%1$d நாட்களில்</item>
+    </plurals>
+    <string name="occasions_date_line">%1$s, %2$s</string>
+    <string name="occasion_title_birthday">%1$s பிறந்தநாள்</string>
+    <string name="occasion_title_anniversary">%1$s திருமண நாள்</string>
+    <string name="occasions_not_in_calendar">Smaran-இல் மட்டும், ஃபோன் காலெண்டரில் இல்லை</string>
+    <string name="occasions_delete">நீக்கு</string>
+    <string name="occasions_delete_title">%1$s நீக்கவா?</string>
+    <string name="occasions_delete_text">இது ஃபோன் காலெண்டரிலிருந்தும் நீக்கப்படும்.</string>
+    <string name="occasions_delete_confirm">நீக்கு</string>
+    <string name="occasions_delete_keep">வைத்திரு</string>
+    <string name="add_occasion_title">சிறப்பு நாளைச் சேர்</string>
+    <string name="add_occasion_kind_question">இது என்ன?</string>
+    <string name="add_occasion_kind_birthday">பிறந்தநாள்</string>
+    <string name="add_occasion_kind_anniversary">திருமண நாள்</string>
+    <string name="add_occasion_name_birthday">யாருடைய பிறந்தநாள்?</string>
+    <string name="add_occasion_name_anniversary">யாருடைய திருமண நாள்? உதாரணம்: ரவி மற்றும் சீதா</string>
+    <string name="add_occasion_pick_date">நாளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="add_occasion_date_chosen">தேதி: %1$s</string>
+    <string name="add_occasion_save">சேமி</string>
+    <string name="add_occasion_cancel">ரத்துசெய்</string>
+    <string name="add_occasion_ok">சரி</string>
+    <string name="add_occasion_error_name">பெயரை எழுதுங்கள்.</string>
+    <string name="add_occasion_error_name_long">பெயரை %1$d எழுத்துகளுக்குள் வைக்கவும்.</string>
+    <string name="add_occasion_error_date">தேதியைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="month_day_pick_month">எந்த மாதம்?</string>
+    <string name="month_day_pick_day">%1$s மாதத்தில் எந்த நாள்?</string>
+    <string name="month_day_back">மாதங்களுக்குத் திரும்பு</string>
+</resources>
